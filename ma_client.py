@@ -101,6 +101,19 @@ class ManagedAgentsClient:
     def get_agent(self, agent_id: str) -> dict:
         return self._req("GET", f"/agents/{agent_id}")
 
+    def list_agent_sessions(self, agent_id: str, limit: int = 20) -> list[dict]:
+        page = self._req("GET", "/sessions", params={"agent_id": agent_id, "limit": limit})
+        return page.get("data") or []
+
+    # ----------------------------------------------------- background tasks
+    def list_tasks(self, session_id: str, limit: int = 50) -> list[dict]:
+        """Background tool tasks (bash / video_generate). Uses cursor pagination."""
+        page = self._req("GET", f"/sessions/{session_id}/tasks", params={"limit": limit})
+        return page.get("items") or page.get("data") or []
+
+    def get_task(self, session_id: str, task_id: str) -> dict:
+        return self._req("GET", f"/sessions/{session_id}/tasks/{task_id}")
+
     def delete_agent(self, agent_id: str) -> dict:
         return self._req("DELETE", f"/agents/{agent_id}")
 

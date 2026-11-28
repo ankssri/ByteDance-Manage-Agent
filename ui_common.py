@@ -129,6 +129,9 @@ def get_client() -> ManagedAgentsClient | None:
         ss["_client"] = ManagedAgentsClient(key, base)
         ss["_client_fp"] = fp
         ss["_ma_res"] = {"agents": {}, "envs": {}, "sessions": []}  # new account -> new resources
+    elif not isinstance(ss.get("_client"), ManagedAgentsClient):
+        # ma_client.py was edited and reloaded: rebuild the client but keep the resource list
+        ss["_client"] = ManagedAgentsClient(key, base)
     return ss["_client"]
 
 
@@ -274,7 +277,8 @@ def text_of(x: Any) -> str:
     return ""
 
 
-_SUMMARY_KEYS = ("command", "query", "url", "file_path", "path", "pattern", "service", "title", "employee_email")
+_SUMMARY_KEYS = ("command", "query", "url", "file_path", "path", "pattern", "service", "title", "employee_email",
+                 "prompt", "description")
 
 
 def _tool_summary(inp: Any, _depth: int = 0) -> str:
@@ -400,9 +404,10 @@ def refresh_threads(client: ManagedAgentsClient, S: dict) -> None:
                                  "parent": th.get("parent_thread_id"), "status": th.get("status")}
 
 
-def _consume(client, S, events, area, status, *, expect_activity: bool, on_threads) -> dict:
+def _consume(client, S, events, area, status, *, expect_activity: bool, on_threads, on_tick=None) -> dict:
     activity = expect_activity
     t0 = time.time()
+    last_tick_cb = 0.0
     gen = client.turn_events(S["session_id"], events)
     try:
         for ev in gen:
@@ -410,6 +415,12 @@ def _consume(client, S, events, area, status, *, expect_activity: bool, on_threa
             if typ == "_ui.tick":
                 status.caption(f"⏳ Agent working… {int(time.time() - t0)}s  (you can leave this page open; "
                                "the agent runs in the cloud)")
+                if on_tick and time.time() - last_tick_cb >= 5:  # e.g. refresh a background-task panel
+                    last_tick_cb = time.time()
+                    try:
+                        on_tick(S)
+                    except Exception:
+                        pass
                 continue
             if typ == "_ui.info":
                 status.caption(ev["text"])
@@ -491,8 +502,10 @@ def confirmation_event(ev: dict, allow: bool, deny_message: str = "") -> dict:
 
 def drive(client: ManagedAgentsClient, S: dict, *,
           custom_tool_handler: Callable[[str, dict], tuple[Any, bool]] | None = None,
-          on_threads: Callable[[dict], None] | None = None) -> None:
-    """If a turn is in flight, stream it live (rendering into the page) and rerun when it ends."""
+          on_threads: Callable[[dict], None] | None = None,
+          on_tick: Callable[[dict], None] | None = None) -> None:
+    """If a turn is in flight, stream it live (rendering into the page) and rerun when it ends.
+    `on_tick(S)` is called about every 5 s while the agent works (e.g. to poll background tasks)."""
     if not S["running"]:
         return
     ctrl = st.container()
@@ -513,7 +526,8 @@ def drive(client: ManagedAgentsClient, S: dict, *,
 
     try:
         while True:
-            result = _consume(client, S, events, area, status, expect_activity=expect, on_threads=on_threads)
+            result = _consume(client, S, events, area, status, expect_activity=expect, on_threads=on_threads,
+                              on_tick=on_tick)
             expect = False
             if result["status"] != "requires_action":
                 break
@@ -625,9 +639,18 @@ def render_outputs(client: ManagedAgentsClient, S: dict, title: str = "📦 File
     if not files:
         st.caption("No files in /mnt/session/outputs/ yet. (Files can take a few seconds to register – try refresh.)")
         return
-    images, others = [], []
+    images, videos, others = [], [], []
     for f in files:
-        (images if (mimetypes.guess_type(_fname(f))[0] or "").startswith("image/") else others).append(f)
+        mime = f.get("mime_type") or mimetypes.guess_type(_fname(f))[0] or ""
+        (images if mime.startswith("image/") else videos if mime.startswith("video/") else others).append(f)
+    # final / composed videos first, then individual clips
+    videos.sort(key=lambda f: (0 if any(k in _fname(f).lower() for k in ("final", "compose")) else 1, _fname(f)))
+    for i, f in enumerate(videos):
+        data = _get_bytes(client, S, f)
+        if data:
+            st.markdown(f"🎬 **{_fname(f)}**")
+            st.video(data)
+            st.download_button("⬇️ Download", data, file_name=_fname(f), key=f"dlv_{f.get('id')}_{i}")
     if images:
         cols = st.columns(min(3, len(images)))
         for i, f in enumerate(images):

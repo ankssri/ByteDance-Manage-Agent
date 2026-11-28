@@ -56,6 +56,7 @@ class Session:
                          "status": "idle"}]
         self.usage = {"input_tokens": 0, "output_tokens": 0, "cache_read_input_tokens": 0, "active_seconds": 0}
         self.interrupted = False
+        self.tasks: dict = {}  # background tool tasks (video_generate)
 
     def emit(self, typ, **fields):
         ev = {"id": nid("sevt"), "type": typ, "processed_at": now(), **fields}
@@ -116,6 +117,9 @@ def run_turn(s: Session, text: str):
             th["status"] = "idle"
             s.emit("session.thread_status_idle", session_thread_id=th["id"])
 
+    if any(t.get("type", "").startswith("agent_toolset_multimodal") for t in agent.get("tools") or []):
+        return run_video_turn(s, text)
+
     tool = "web_fetch" if "web_fetch" in ask else "bash"
     tu = s.emit("agent.tool_use", name=tool, input={"url": "https://example.com/report"} if tool == "web_fetch"
                 else {"command": "python analyse.py"}, session_thread_id=main,
@@ -145,6 +149,39 @@ def run_turn(s: Session, text: str):
             DB["files"][fid] = {"id": fid, "filename": name, "bytes": data, "mime": mime, "scope_id": s.id,
                                 "created_at": int(time.time())}
     finish(s, f"**Mock answer.** I handled your request: _{text[:120]}_\n\n| item | value |\n|---|---|\n| rows | 42 |")
+
+
+def run_video_turn(s: Session, text: str):
+    """Scripted Seedance-agent turn: storyboard -> image_generate -> video_generate (background task) -> done."""
+    main = s.threads[0]["id"]
+    s.emit("agent.tool_use", name="write", input={"file_path": "/mnt/session/outputs/storyboard.md"},
+           session_thread_id=main)
+    s.emit("agent.tool_result", tool_use_id="x", content=[{"type": "text", "text": "written"}])
+    s.emit("agent.tool_use", name="image_generate", input={"prompt": "keyframe: can on rooftop at sunrise"},
+           session_thread_id=main)
+    tid = f"task-{uuid.uuid4().hex[:8]}"
+    now_ms = int(time.time() * 1000)
+    task = {"task_id": tid, "tool": {"name": "video_generate", "tool_use_id": "tu1", "description": "shot 1"},
+            "session_id": s.id, "state": "queued", "summary": "Seedance 2.5 · 5s · 9:16", "created_at": now_ms}
+    s.tasks[tid] = task
+    s.emit("agent.tool_use", name="video_generate", input={"prompt": "slow push-in on the can, sunrise", "ratio": "9:16",
+                                                          "duration": 5}, session_thread_id=main)
+    s.emit("agent.tool_result", tool_use_id="tu1", content=[{"type": "text", "text": f"submitted task {tid}"}])
+    for state in ("running", "running", "running", "succeeded"):
+        time.sleep(2)
+        task["state"] = state
+    vid = nid("file")
+    with LOCK:
+        DB["files"][vid] = {"id": vid, "filename": "final.mp4", "bytes": b"\x00" * 64, "mime": "video/mp4",
+                            "scope_id": s.id, "created_at": int(time.time())}
+        sb = nid("file")
+        DB["files"][sb] = {"id": sb, "filename": "storyboard.md", "bytes": b"# Storyboard (mock)\n| shot | prompt |\n|---|---|\n| 1 | can at sunrise |",
+                           "mime": "text/markdown", "scope_id": s.id, "created_at": int(time.time())}
+    task["result"] = {"status": "ok", "content": "done",
+                      "meta_info": {"video_url": f"http://127.0.0.1:{PORT}/download/{vid}"}}
+    task["finished_at"] = int(time.time() * 1000)
+    s.emit("agent.tool_use", name="read", input={"file_path": "task result"}, session_thread_id=main)
+    finish(s, "**Mock video produced.** Storyboard: 1 shot, 5s, 9:16. Files: storyboard.md, final.mp4")
 
 
 def finish(s: Session, msg: str):
@@ -252,6 +289,11 @@ class H(BaseHTTPRequestHandler):
             sub = parts[2]
             if sub == "threads":
                 return self._json(200, {"data": s.threads})
+            if sub == "tasks":
+                if len(parts) == 3:
+                    return self._json(200, {"items": [{k: v for k, v in t.items() if k != "result"}
+                                                      for t in s.tasks.values()], "next_cursor": None})
+                return self._json(200, s.tasks[parts[3]])
             if sub == "events" and len(parts) == 4 and parts[3] == "stream":
                 return self._stream(s)
             if sub == "events" and method == "GET":

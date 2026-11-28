@@ -1,6 +1,6 @@
 # BytePlus ModelArk Managed Agents – Streamlit demos
 
-Four demos of **BytePlus ModelArk Managed Agents**, in one Streamlit app. Each demo shows a different part of
+Five demos of **BytePlus ModelArk Managed Agents**, in one Streamlit app. Each demo shows a different part of
 the platform. You start a task in the browser and watch the agent work live.
 
 ## What is a Managed Agent? (the 1-minute version)
@@ -20,7 +20,7 @@ A turn ends when the session sends `session.status_idle` with `stop_reason.type 
 reason is `requires_action`, the agent is waiting for **you**: either an approval (`user.tool_confirmation`) or
 the result of a custom tool that your app runs (`user.custom_tool_result`).
 
-## The four demos
+## The five demos
 
 | # | Demo | Business story | Platform features shown |
 |---|---|---|---|
@@ -28,6 +28,7 @@ the result of a custom tool that your app runs (`user.custom_tool_result`).
 | 2 | **🔎 Research with Approval** | A web research brief with human-in-the-loop control | `web_search` / `web_fetch`, `permission_policy: always_ask`, Allow / Deny with a reason, `user.interrupt`, steering messages while the agent runs |
 | 3 | **🤝 Sales Lead Team** | Screen companies against your ICP and draft outreach emails | Multi-agent (`multiagent_20261001`): a lead agent plus three predefined sub-agents running in parallel threads, with a live team tree |
 | 4 | **🧠 IT Helpdesk with Memory** | A support agent that uses company systems and remembers each employee | **Custom tools** run by this app (a fake ticketing system), **memory stores** shared across sessions, **Dream** memory consolidation |
+| 5 | **🎬 AI Video Studio** | Turn a short brief into a finished short video | Seedance Managed Agent (`base_agent: ultra_vision_agent_preview`), `agent_toolset_multimodal_20260825` (`video_generate`, `image_generate`, `compose_video`), background tool tasks, video deliverables |
 
 ## Setup
 
@@ -80,8 +81,8 @@ ARK_API_KEY=mock ARK_BASE_URL=http://127.0.0.1:8787/api/v3 streamlit run app.py
 
 | File | Purpose |
 |---|---|
-| `app.py` | Home page |
-| `pages/1_Data_Analyst.py` … `pages/4_IT_Helpdesk_Memory.py` | The four demos |
+| `app.py` | Home page, plus an inspector that shows any agent's saved settings or a session's events and tasks |
+| `pages/1_Data_Analyst.py` … `pages/5_AI_Video_Studio.py` | The five demos |
 | `ma_client.py` | Small REST and SSE client for the Managed Agents API (no SDK needed) |
 | `ui_common.py` | Shared UI: sidebar, live turn driver, event rendering, approvals, output files |
 | `helpdesk_backend.py` | Fake ticketing system plus the custom-tool definitions for Demo 4 |
@@ -143,6 +144,47 @@ What the live run showed:
   work as implemented.
 
 **Tip for live presentations:** in Demo 3, screen 2–3 companies to keep it under ~5 minutes.
+
+## Seedance Managed Agent (Demo 5): what is not in the public docs
+
+The console's "Seedance Managed Agent" type is not documented in the API reference. These settings were read
+from a console-created agent with the app's **Inspect agent** tool (`GET /agents/{id}`) and then confirmed by a
+live run:
+
+```json
+{
+  "base_agent": "ultra_vision_agent_preview",
+  "model": {"id": "deepseek-v4-1-flash-economy-261017", "reasoning_effort": "high"},
+  "tools": [
+    {"type": "agent_toolset_20260916", "...": "the normal bash/read/write tools"},
+    {"type": "agent_toolset_multimodal_20260825",
+     "default_config": {"enabled": false, "permission_policy": {"type": "always_allow"}},
+     "configs": [
+       {"name": "video_generate", "enabled": true,
+        "models": [{"name": "dreamina-seedance-2-5", "id": "ep-m-20260807134811-gh789", "version": "260628"}]},
+       {"name": "image_generate", "enabled": true,
+        "models": [{"name": "dola-seedream-5-0-pro", "id": "ep-m-20260708210141-l6jl4", "version": "260628"}]},
+       {"name": "visual_search", "enabled": true},
+       {"name": "compose_video", "enabled": true},
+       {"name": "general_search", "enabled": true},
+       {"name": "todo_write", "enabled": true}
+     ]}
+  ]
+}
+```
+
+Findings from the live run:
+
+- **`visual_search` must be enabled.** Without it the API returns
+  `400 "visual_search" must be enabled in "agent_toolset_multimodal_20260825"`.
+- **`reasoning_effort` must be `high`** for this agent type.
+- **Tool names in events differ from the config names.** The event stream shows `GenImage`, `GenVideo`,
+  `ViewMedia`, `Bash` and `Write`.
+- The agent **checks its own output.** It opens the keyframe and the clip with `ViewMedia` before continuing.
+- `video_generate` runs as a **background task**. `GET /sessions/{id}/tasks` shows `running` →
+  `succeeded`, and the task result contains a playable video URL on BytePlus storage.
+- Measured cost for 1 shot (5 s, 9:16, with keyframe): ~232k input / 5k output tokens, ~6.5 min,
+  1 Seedream image and 1 Seedance clip. The output was 1080×1920 with audio.
 
 Turn on **Show raw events** in the sidebar's *Advanced* section to see every event as JSON. This makes
 mismatches easy to spot.

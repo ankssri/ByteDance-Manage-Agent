@@ -1,6 +1,7 @@
 """BytePlus ModelArk Managed Agents – demo hub.  Run:  streamlit run app.py"""
 import streamlit as st
 
+from ma_client import ArkError
 from ui_common import page_header, sidebar
 
 page_header(
@@ -10,7 +11,7 @@ page_header(
     "inside its own private Linux *sandbox*, where the agent can run code, read and write files, "
     "and browse the web. Your app just sends a message and watches the live *event stream*.",
 )
-sidebar()
+client = sidebar()
 
 st.markdown("### Pick a demo from the left menu")
 demos = [
@@ -26,6 +27,9 @@ demos = [
     ("🧠 4 · IT Helpdesk with Memory", "A support agent that calls your app's own ticketing tools and remembers each "
      "employee across sessions. A 'Dream' job can clean up and merge its memories.",
      "Custom tools · persistent memory stores · Dream memory consolidation"),
+    ("🎬 5 · AI Video Studio", "A Seedance Managed Agent turns a short brief into a video: storyboard, Seedream "
+     "keyframes, Seedance clips generated as background tasks, and a composed final video.",
+     "base_agent ultra_vision_agent_preview · multimodal toolset · video_generate / image_generate · background tasks"),
 ]
 for title, what, feats in demos:
     with st.container(border=True):
@@ -51,3 +55,48 @@ Each demo creates its agents and one shared environment the first time you use i
 session. Use **Clean up** in the sidebar to delete them afterwards.
 """
     )
+
+# ---------------------------------------------------------------- inspector
+st.markdown("### 🔍 Inspect an agent or session")
+st.caption("Read the exact saved configuration of any agent (e.g. one created in the console), or the events and "
+           "background tasks of a session. Useful for learning how console-only features are configured.")
+if client is None:
+    st.info("Enter your API key in the sidebar to use the inspector.")
+else:
+    tab_a, tab_s = st.tabs(["Agent", "Session"])
+    with tab_a:
+        agent_id = st.text_input("Agent ID", placeholder="agent-…", key="insp_agent")
+        if st.button("Inspect agent", disabled=not agent_id.strip()):
+            try:
+                st.json(client.get_agent(agent_id.strip()))
+                sessions = client.list_agent_sessions(agent_id.strip())
+                st.markdown(f"**Sessions of this agent:** {len(sessions)}")
+                for s in sessions:
+                    st.code(f"{s.get('id')}  ·  {s.get('status')}  ·  {s.get('title', '')}", language=None)
+            except ArkError as e:
+                st.error(f"HTTP {e.status}: {e.message}")
+            except Exception as e:  # network / TLS problems
+                st.error(f"Error ({type(e).__name__}): {str(e)[:200]}. If this is a network/TLS error, check your VPN and retry.")
+    with tab_s:
+        sid = st.text_input("Session ID", placeholder="sesn-…", key="insp_session")
+        types = st.text_input("Only these event types (comma-separated, optional)",
+                              placeholder="agent.tool_use, agent.tool_result", key="insp_types")
+        if st.button("Inspect session", disabled=not sid.strip()):
+            try:
+                st.markdown("**Session**")
+                st.json(client.get_session(sid.strip()), expanded=False)
+                tasks = client.list_tasks(sid.strip())
+                st.markdown(f"**Background tasks:** {len(tasks)}")
+                for t in tasks:
+                    with st.expander(f"{t.get('tool', {}).get('name', '?')} · {t.get('state')} · {t.get('task_id')}"):
+                        st.json(client.get_task(sid.strip(), t["task_id"]))
+                wanted = {x.strip() for x in types.split(",") if x.strip()}
+                events = [e for e in client.iter_events(sid.strip()) if not wanted or e.get("type") in wanted]
+                st.markdown(f"**Events:** {len(events)}")
+                for e in events:
+                    with st.expander(e.get("type", "?")):
+                        st.json(e)
+            except ArkError as e:
+                st.error(f"HTTP {e.status}: {e.message}")
+            except Exception as e:  # network / TLS problems
+                st.error(f"Error ({type(e).__name__}): {str(e)[:200]}. If this is a network/TLS error, check your VPN and retry.")
