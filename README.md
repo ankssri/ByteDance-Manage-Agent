@@ -3,6 +3,21 @@
 Five demos of **BytePlus ModelArk Managed Agents**, in one Streamlit app. Each demo shows a different part of
 the platform. You start a task in the browser and watch the agent work live.
 
+## ▶ Watch the 76-second explainer
+
+<a href="docs/managed-agents-explainer.mp4"><img src="docs/managed-agents-explainer-poster.jpg" width="640" alt="Managed Agents explainer video — click to play"></a>
+
+**[▶ docs/managed-agents-explainer.mp4](docs/managed-agents-explainer.mp4)** (1920×1080, 60 fps, 76 s, no audio)
+
+It follows Maya at Northbrew, who needs a launch ad by Friday. The video uses the **AI Video Studio** demo as the
+example, with the real keyframe and `final.mp4` from the live run. It then covers the managed **harness**
+(sandbox, tools, live events, approvals, custom tools, compaction), **background tasks**, **sub-agents**
+(10 threads in one session), and **memory with Dream**.
+
+It's built as HTML and GSAP motion graphics, rendered with HyperFrames; the source is in [`explainer/`](explainer/).
+To re-render, run `npm install`, then `python3 render_chunks.py`. The script renders in ≤ 9 s chunks and
+checks each one, because long HyperFrames renders came out vertically squashed on the test Mac.
+
 ## What is a Managed Agent? (the 1-minute version)
 
 With a normal model API, *your* code runs the agent loop: call the model, run the tool it asks for, send the

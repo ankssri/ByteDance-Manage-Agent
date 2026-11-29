@@ -1,0 +1,520 @@
+{
+  "mode": "pure-broll-product-demo",
+  "style_preset": "linear-minimal",
+  "channel": "youtube",
+  "aspect_ratio": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "content_profile": "many-features",
+  "total_duration": 76.0,
+  "narrative": {
+    "protagonist": "Maya, growth marketer at Northbrew, who needs a launch ad by Friday",
+    "problem": "Turning one brief into a finished video normally needs an agent loop, sandbox, storage, polling and memory built by hand",
+    "moment_of_magic": "The real Northbrew keyframe appears, the Seedance task flips to succeeded, and the real final.mp4 plays",
+    "memorable_line": "You write the brief. Managed Agents runs the loop.",
+    "cta": "github.com/ankssri/ByteDance-Manage-Agent"
+  },
+  "arc_map": {
+    "hook": [
+      "f-brief"
+    ],
+    "tension": [
+      "f-glue"
+    ],
+    "reveal": [
+      "f-managed"
+    ],
+    "magic": [
+      "f-studio",
+      "f-harness",
+      "f-background",
+      "f-team",
+      "f-remember"
+    ],
+    "breather": [
+      "f-later"
+    ],
+    "promise": [
+      "f-ship"
+    ]
+  },
+  "cast": {
+    "protagonist": {
+      "name": "Maya",
+      "role": "Growth marketer",
+      "affiliation": "Northbrew (cold-brew coffee)",
+      "motivation": "Needs a polished 9:16 launch ad by Friday without an engineering team"
+    },
+    "supporting": [
+      {
+        "name": "Seedance Managed Agent",
+        "role": "creative producer agent",
+        "affiliation": "BytePlus ModelArk"
+      },
+      {
+        "name": "Alex Tan",
+        "role": "employee in the helpdesk memory demo",
+        "affiliation": "Example Corp"
+      }
+    ]
+  },
+  "canon": {
+    "brief": "A 9:16 ad for Northbrew cold brew — rooftop at sunrise",
+    "agent": "Seedance Managed Agent (ultra_vision_agent_preview)",
+    "keyframe": "keyframe_shot1.png — matte black can, NORTHBREW wordmark",
+    "final_video": "final.mp4 · 1080×1920 · 5 s",
+    "memory_note": "brand.md — matte black can · NORTHBREW wordmark · sunrise light"
+  },
+  "echo": [
+    {
+      "artifact": "brief",
+      "appears_in": [
+        "f-brief",
+        "f-glue",
+        "f-studio",
+        "f-remember",
+        "f-later"
+      ],
+      "treatment": "the brief line in JetBrains Mono inside a 1px-bordered card, same typography each time"
+    },
+    {
+      "artifact": "final_video",
+      "appears_in": [
+        "f-studio",
+        "f-background",
+        "f-ship"
+      ],
+      "treatment": "final.mp4 chip with teal glow"
+    }
+  ],
+  "click_chain": [],
+  "audio": "none (music disabled in skill config; pure motion graphics with on-screen narration lines)",
+  "segments": [
+    {
+      "id": "f-brief",
+      "frame_name": "BRIEF",
+      "start": 0.0,
+      "duration": 5,
+      "type": "title-card",
+      "tool": "hyperframes",
+      "intent": "Hook: Maya's brief card types itself in, the deadline chip pulses",
+      "canon_used": [
+        "brief",
+        "protagonist"
+      ],
+      "transition_in": "cross-fade",
+      "narration": {
+        "cue_id": "01 · BRIEF",
+        "line": "Maya needs a launch ad for Northbrew. By Friday.",
+        "silent": false
+      },
+      "beats": [
+        {
+          "at": 0.3,
+          "name": "brief_card_in"
+        },
+        {
+          "at": 1.4,
+          "name": "brief_types"
+        },
+        {
+          "at": 2.5,
+          "name": "deadline_chip_pulse"
+        },
+        {
+          "at": 3.6,
+          "name": "maya_label_in"
+        }
+      ]
+    },
+    {
+      "id": "f-glue",
+      "frame_name": "GLUE",
+      "start": 5.0,
+      "duration": 7,
+      "type": "data-viz",
+      "tool": "hyperframes",
+      "intent": "Tension: the brief is buried under DIY plumbing chips — agent loop, sandbox, file storage, retries, polling, state, memory",
+      "canon_used": [
+        "brief"
+      ],
+      "transition_in": "cross-fade",
+      "narration": {
+        "cue_id": "02 · GLUE",
+        "line": "Building an agent usually means building everything around the model.",
+        "silent": false
+      },
+      "beats": [
+        {
+          "at": 0.3,
+          "name": "chips_rain_in"
+        },
+        {
+          "at": 1.37,
+          "name": "loop_code_chip"
+        },
+        {
+          "at": 2.43,
+          "name": "sandbox_chip"
+        },
+        {
+          "at": 3.5,
+          "name": "polling_chip"
+        },
+        {
+          "at": 4.57,
+          "name": "memory_chip"
+        },
+        {
+          "at": 5.63,
+          "name": "brief_buried"
+        }
+      ]
+    },
+    {
+      "id": "f-managed",
+      "frame_name": "MANAGED",
+      "start": 12.0,
+      "duration": 8,
+      "type": "data-viz",
+      "tool": "hyperframes",
+      "intent": "Reveal: chips collapse into one card; 4-box diagram Agent → Environment → Session → Events lights up",
+      "canon_used": [
+        "agent"
+      ],
+      "transition_in": "cross-fade",
+      "narration": {
+        "cue_id": "03 · MANAGED",
+        "line": "BytePlus ModelArk Managed Agents runs the whole loop for you.",
+        "silent": false
+      },
+      "beats": [
+        {
+          "at": 0.3,
+          "name": "chips_collapse"
+        },
+        {
+          "at": 1.53,
+          "name": "card_lands"
+        },
+        {
+          "at": 2.77,
+          "name": "agent_box"
+        },
+        {
+          "at": 4.0,
+          "name": "environment_box"
+        },
+        {
+          "at": 5.23,
+          "name": "session_box"
+        },
+        {
+          "at": 6.47,
+          "name": "events_box"
+        }
+      ]
+    },
+    {
+      "id": "f-studio",
+      "frame_name": "STUDIO",
+      "start": 20.0,
+      "duration": 16,
+      "type": "device-mockup",
+      "tool": "hyperframes",
+      "intent": "Magic: app window — brief → storyboard.md → GenImage (real Northbrew keyframe appears) → GenVideo task running→succeeded → ViewMedia check ✓ → final.mp4 plays (real clip)",
+      "canon_used": [
+        "brief",
+        "keyframe",
+        "final_video",
+        "agent"
+      ],
+      "transition_in": "cross-fade",
+      "narration": {
+        "cue_id": "04 · STUDIO",
+        "line": "One brief in. Storyboard, Seedream keyframe, Seedance clip — checked and delivered.",
+        "silent": false
+      },
+      "assets": [
+        "assets/keyframe.jpg",
+        "assets/final.mp4"
+      ],
+      "beats": [
+        {
+          "at": 0.3,
+          "name": "window_open"
+        },
+        {
+          "at": 1.84,
+          "name": "brief_sent"
+        },
+        {
+          "at": 3.38,
+          "name": "storyboard_written"
+        },
+        {
+          "at": 4.92,
+          "name": "genimage_call"
+        },
+        {
+          "at": 6.46,
+          "name": "keyframe_reveal"
+        },
+        {
+          "at": 8.0,
+          "name": "genvideo_task"
+        },
+        {
+          "at": 9.54,
+          "name": "task_running"
+        },
+        {
+          "at": 11.08,
+          "name": "task_succeeded"
+        },
+        {
+          "at": 12.62,
+          "name": "viewmedia_check"
+        },
+        {
+          "at": 14.16,
+          "name": "final_plays"
+        }
+      ]
+    },
+    {
+      "id": "f-harness",
+      "frame_name": "HARNESS",
+      "start": 36.0,
+      "duration": 8,
+      "type": "data-viz",
+      "tool": "hyperframes",
+      "intent": "Magic: the agent card is ringed by 6 harness modules lighting up in turn: Sandbox · Tools · Event stream · ✋ Approvals · Custom tools · Context compaction",
+      "canon_used": [
+        "agent",
+        "final_video"
+      ],
+      "transition_in": "cross-fade",
+      "narration": {
+        "cue_id": "05 · HARNESS",
+        "line": "The harness is built in: a sandbox, tools, live events, approvals, and your own tools.",
+        "silent": false
+      },
+      "beats": [
+        {
+          "at": 0.3,
+          "name": "agent_card"
+        },
+        {
+          "at": 1.53,
+          "name": "sandbox_on"
+        },
+        {
+          "at": 2.77,
+          "name": "tools_on"
+        },
+        {
+          "at": 4.0,
+          "name": "events_on"
+        },
+        {
+          "at": 5.23,
+          "name": "approvals_on"
+        },
+        {
+          "at": 6.47,
+          "name": "custom_tools_on"
+        }
+      ]
+    },
+    {
+      "id": "f-background",
+      "frame_name": "BACKGROUND",
+      "start": 44.0,
+      "duration": 7,
+      "type": "data-viz",
+      "tool": "hyperframes",
+      "intent": "Magic: task row queued → running → succeeded while the event stream keeps ticking beside it",
+      "canon_used": [
+        "final_video"
+      ],
+      "transition_in": "cross-fade",
+      "narration": {
+        "cue_id": "06 · BACKGROUND",
+        "line": "Slow jobs run as background tasks. The agent keeps working while Seedance renders.",
+        "silent": false
+      },
+      "beats": [
+        {
+          "at": 0.3,
+          "name": "task_queued"
+        },
+        {
+          "at": 1.58,
+          "name": "stream_ticks"
+        },
+        {
+          "at": 2.86,
+          "name": "task_running"
+        },
+        {
+          "at": 4.14,
+          "name": "stream_ticks_2"
+        },
+        {
+          "at": 5.42,
+          "name": "task_succeeded"
+        }
+      ]
+    },
+    {
+      "id": "f-team",
+      "frame_name": "TEAM",
+      "start": 51.0,
+      "duration": 8,
+      "type": "data-viz",
+      "tool": "hyperframes",
+      "intent": "Magic: lead node spawns 4 researchers in parallel, then scorer, then 4 writers; counter climbs to 10 threads (real Demo 3 numbers)",
+      "canon_used": [
+        "agent"
+      ],
+      "transition_in": "cross-fade",
+      "narration": {
+        "cue_id": "07 · TEAM",
+        "line": "Need a team? A lead agent fans out sub-agents — 10 threads, one session.",
+        "silent": false
+      },
+      "beats": [
+        {
+          "at": 0.3,
+          "name": "lead_node"
+        },
+        {
+          "at": 1.53,
+          "name": "researchers_fan_out"
+        },
+        {
+          "at": 2.77,
+          "name": "parallel_pulse"
+        },
+        {
+          "at": 4.0,
+          "name": "scorer_node"
+        },
+        {
+          "at": 5.23,
+          "name": "writers_fan_out"
+        },
+        {
+          "at": 6.47,
+          "name": "thread_count_10"
+        }
+      ]
+    },
+    {
+      "id": "f-remember",
+      "frame_name": "REMEMBER",
+      "start": 59.0,
+      "duration": 9,
+      "type": "data-viz",
+      "tool": "hyperframes",
+      "intent": "Magic: brand.md note written in session 1, recalled in session 2; Dream merges 3 scattered notes into 1 clean profile",
+      "canon_used": [
+        "memory_note",
+        "brief"
+      ],
+      "transition_in": "cross-fade",
+      "narration": {
+        "cue_id": "08 · REMEMBER",
+        "line": "Memory carries across sessions. Dream tidies it while you're away.",
+        "silent": false
+      },
+      "beats": [
+        {
+          "at": 0.3,
+          "name": "session1_writes"
+        },
+        {
+          "at": 1.7,
+          "name": "note_saved"
+        },
+        {
+          "at": 3.1,
+          "name": "session2_recall"
+        },
+        {
+          "at": 4.5,
+          "name": "dream_starts"
+        },
+        {
+          "at": 5.9,
+          "name": "notes_merge"
+        },
+        {
+          "at": 7.3,
+          "name": "clean_profile"
+        }
+      ]
+    },
+    {
+      "id": "f-later",
+      "frame_name": "LATER",
+      "start": 68.0,
+      "duration": 2,
+      "type": "breather",
+      "tool": "hyperframes",
+      "intent": "Breather: thin line + 'Friday' in mono caps",
+      "canon_used": [
+        "brief"
+      ],
+      "transition_in": "cross-fade",
+      "narration": {
+        "silent": true,
+        "reason": "the breather lets the four features land before the close"
+      },
+      "beats": [
+        {
+          "at": 0.3,
+          "name": "line_draws"
+        }
+      ]
+    },
+    {
+      "id": "f-ship",
+      "frame_name": "SHIP",
+      "start": 70.0,
+      "duration": 6,
+      "type": "wordmark",
+      "tool": "hyperframes",
+      "intent": "Promise: final.mp4 thumbnail with ✓ shipped, then wordmark + github link",
+      "canon_used": [
+        "final_video",
+        "protagonist"
+      ],
+      "transition_in": "cross-fade",
+      "narration": {
+        "cue_id": "09 · SHIP",
+        "line": "Maya ships Friday. Build yours on BytePlus ModelArk.",
+        "silent": false
+      },
+      "beats": [
+        {
+          "at": 0.3,
+          "name": "shipped_check"
+        },
+        {
+          "at": 1.65,
+          "name": "wordmark_in"
+        },
+        {
+          "at": 3.0,
+          "name": "tagline_in"
+        },
+        {
+          "at": 4.35,
+          "name": "cta_in"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/TextPlugin.min.js"></script>
+    <style>
+      *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+      :root {
+        --bg: #08080B; --bg2: #14141A; --fg: #F2F2F4; --dim: #8A8A96; --dim2: #A8A8B4; --accent-text: #9AA3F5;
+        --accent: #5E6AD2; --teal: #26FFE0; --card: #101016; --line: rgba(255,255,255,.08);
+        --green: #3DDC84; --amber: #FFB547;
+        --inter: "Inter", -apple-system, system-ui, sans-serif;
+        --mono: "JetBrains Mono", ui-monospace, monospace;
+      }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg);
+        font-family: "Inter", sans-serif; color: var(--fg); -webkit-font-smoothing: antialiased; }
+      .clip { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; }
+
+      /* ---------- global animated background ---------- */
+      #bg { background: linear-gradient(180deg, #08080B 0%, #14141A 100%); overflow: hidden; }
+      .blob { position: absolute; border-radius: 50%; filter: blur(110px); opacity: .32; }
+      #b1 { width: 900px; height: 900px; background: #5E6AD2; left: -260px; top: -320px; }
+      #b2 { width: 700px; height: 700px; background: #26FFE0; right: -260px; bottom: -300px; opacity: .10; }
+      #b3 { width: 600px; height: 600px; background: #3b2f8f; left: 55%; top: 30%; opacity: .25; }
+      .grid { position: absolute; inset: 0; opacity: .07;
+        background-image: linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px),
+                          linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px);
+        background-size: 80px 80px; }
+
+      /* ---------- shared scene parts ---------- */
+      .kicker { position: absolute; top: 64px; left: 96px; font-family: "JetBrains Mono", monospace; font-size: 22px;
+        letter-spacing: .14em; color: var(--accent-text); text-transform: uppercase; }
+      .kicker b { color: var(--teal); font-weight: 600; }
+      .line { position: absolute; left: 0; right: 0; top: 880px; text-align: center; font-size: 50px;
+        font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; padding: 0 160px; }
+      .line em { font-style: normal; color: var(--teal); text-shadow: 0 0 24px rgba(38,255,224,.45); }
+      .card { background: var(--card); border-radius: 14px;
+        box-shadow: 0 0 0 1px var(--line), 0 1px 3px rgba(0,0,0,.4); }
+      .mono { font-family: "JetBrains Mono", monospace; }
+
+      /* brief card (the echo) */
+      .brief { position: absolute; width: 980px; padding: 30px 36px; }
+      .brief .hdr { font-family: "JetBrains Mono", monospace; font-size: 20px; letter-spacing: .12em; color: var(--dim2);
+        text-transform: uppercase; display: flex; justify-content: space-between; }
+      .brief .txt { font-family: "JetBrains Mono", monospace; font-size: 34px; margin-top: 18px; color: var(--fg); min-height: 48px; }
+      .chip-due { font-family: "JetBrains Mono", monospace; font-size: 20px; color: #08080B; background: var(--teal);
+        padding: 6px 14px; border-radius: 6px; letter-spacing: .08em; }
+      .who { font-size: 26px; color: var(--dim2); margin-top: 22px; }
+      .who b { color: var(--fg); }
+
+      /* S2 glue chips */
+      .gchip { position: absolute; font-family: "JetBrains Mono", monospace; font-size: 26px; padding: 14px 22px;
+        background: #17171f; border-radius: 10px; color: #d8d8e0;
+        box-shadow: 0 0 0 1px rgba(255,90,90,.25); }
+      .gchip i { font-style: normal; color: #ff6b6b; margin-right: 10px; }
+
+      /* S3 managed diagram */
+      .prod { position: absolute; left: 50%; top: 220px; transform: translateX(-50%); padding: 22px 40px;
+        font-size: 40px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap;
+        box-shadow: 0 0 0 1px rgba(94,106,210,.6), 0 0 80px rgba(94,106,210,.35); }
+      .prod span { color: var(--teal); }
+      .boxes { position: absolute; left: 0; right: 0; top: 420px; display: flex; justify-content: center; gap: 34px; }
+      .box { width: 330px; padding: 26px 26px 30px; }
+      .box .t { font-family: "JetBrains Mono", monospace; font-size: 22px; letter-spacing: .14em; color: var(--accent-text); }
+      .box .n { font-size: 34px; font-weight: 800; margin-top: 10px; }
+      .box .d { font-size: 22px; color: var(--dim2); margin-top: 10px; line-height: 1.35; }
+      .arrow { align-self: center; font-size: 36px; color: var(--dim); }
+
+      /* S4 studio window */
+      .win { position: absolute; left: 96px; top: 150px; width: 1150px; height: 690px; overflow: hidden; }
+      .win .bar { height: 50px; display: flex; align-items: center; gap: 9px; padding: 0 18px;
+        border-bottom: 1px solid var(--line); background: #0d0d12; }
+      .dot { width: 12px; height: 12px; border-radius: 50%; } .dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+      .win .ttl { margin-left: 14px; font-size: 18px; color: var(--dim2); font-weight: 600; }
+      .feed { padding: 24px 30px; display: flex; flex-direction: column; gap: 14px; }
+      .row { display: flex; align-items: center; gap: 16px; font-size: 25px; padding: 14px 18px; border-radius: 10px;
+        background: #13131a; box-shadow: 0 0 0 1px var(--line); }
+      .row .ic { width: 38px; text-align: center; font-size: 26px; }
+      .row .nm { font-family: "JetBrains Mono", monospace; color: var(--teal); font-weight: 600; }
+      .row .ds { color: #cfcfd8; }
+      .row .ok { margin-left: auto; color: var(--green); font-family: "JetBrains Mono", monospace; font-size: 22px; }
+      .pill { margin-left: auto; font-family: "JetBrains Mono", monospace; font-size: 20px; padding: 5px 14px; border-radius: 6px;
+        background: #2a2a35; color: var(--dim2); letter-spacing: .06em; }
+      .phone { position: absolute; left: 1360px; top: 150px; width: 390px; height: 694px; border-radius: 34px;
+        background: #000; box-shadow: 0 0 0 10px #1b1b22, 0 0 90px rgba(94,106,210,.35); overflow: hidden; }
+      .phone img { width: 100%; height: 100%; object-fit: cover; }
+      .clip.vid { left: 1360px; top: 150px; width: 390px; height: 694px; border-radius: 34px; object-fit: cover; }
+      .vlabel { position: absolute; left: 1360px; top: 852px; width: 390px; text-align: center;
+        font-family: "JetBrains Mono", monospace; font-size: 20px; color: var(--teal); }
+
+      /* S5 harness ring */
+      .core { position: absolute; left: 50%; top: 430px; transform: translate(-50%, -50%); width: 460px;
+        padding: 30px; text-align: center; box-shadow: 0 0 0 1px rgba(94,106,210,.7), 0 0 80px rgba(94,106,210,.35); }
+      .core .n { font-size: 34px; font-weight: 800; }
+      .core .s { font-family: "JetBrains Mono", monospace; font-size: 20px; color: var(--dim2); margin-top: 8px; }
+      .fchip { display: inline-block; margin-top: 16px; font-family: "JetBrains Mono", monospace; font-size: 20px; color: #08080B;
+        background: var(--teal); padding: 6px 14px; border-radius: 6px; box-shadow: 0 0 24px rgba(38,255,224,.5); }
+      .mod { position: absolute; width: 420px; padding: 20px 24px; }
+      .mod .h { font-size: 28px; font-weight: 800; } .mod .h i { font-style: normal; margin-right: 10px; }
+      .mod .d { font-family: "JetBrains Mono", monospace; font-size: 19px; color: var(--dim2); margin-top: 8px; }
+      .mod.on { box-shadow: 0 0 0 1px rgba(38,255,224,.55), 0 0 40px rgba(38,255,224,.18); }
+
+      /* S6 background tasks */
+      .task { position: absolute; left: 110px; top: 250px; width: 800px; padding: 30px 34px; }
+      .task .h { font-family: "JetBrains Mono", monospace; font-size: 24px; color: var(--dim2); }
+      .task .n { font-size: 40px; font-weight: 800; margin-top: 10px; }
+      .task .pill { position: absolute; right: 34px; top: 30px; font-size: 24px; padding: 8px 18px; }
+      .prog { margin-top: 30px; height: 12px; border-radius: 6px; background: #22222c; overflow: hidden; }
+      .prog i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--accent), var(--teal));
+        transform-origin: left; transform: scaleX(0); }
+      .stream { position: absolute; left: 1000px; top: 220px; width: 810px; padding: 22px 26px; }
+      .stream .h { font-family: "JetBrains Mono", monospace; font-size: 20px; letter-spacing: .12em; color: var(--accent-text); margin-bottom: 14px; }
+      .ev { font-family: "JetBrains Mono", monospace; font-size: 22px; color: #cfcfd8; padding: 9px 0; border-bottom: 1px solid var(--line); }
+      .ev b { color: var(--teal); font-weight: 600; }
+
+      /* S7 team tree */
+      .node { position: absolute; padding: 14px 22px; font-size: 24px; font-weight: 700; text-align: center; white-space: nowrap; }
+      .node small { display: block; font-family: "JetBrains Mono", monospace; font-size: 17px; color: var(--dim2); font-weight: 500; margin-top: 4px; }
+      .node.lead { box-shadow: 0 0 0 1px rgba(94,106,210,.8), 0 0 50px rgba(94,106,210,.35); }
+      .wire { position: absolute; height: 2px; background: linear-gradient(90deg, var(--accent), var(--teal)); transform-origin: left center; }
+      .counter { position: absolute; right: 110px; top: 160px; text-align: right; }
+      .counter .k { font-family: "JetBrains Mono", monospace; font-size: 22px; letter-spacing: .14em; color: var(--dim2); }
+      .counter .v { font-size: 120px; font-weight: 900; letter-spacing: -0.05em; color: var(--teal);
+        text-shadow: 0 0 30px rgba(38,255,224,.4); line-height: 1; }
+      .counter .s { font-family: "JetBrains Mono", monospace; font-size: 22px; color: var(--fg); margin-top: 6px; }
+
+      /* S8 memory + dream */
+      .col { position: absolute; top: 170px; width: 820px; }
+      .col .h { font-family: "JetBrains Mono", monospace; font-size: 22px; letter-spacing: .12em; color: var(--accent-text); margin-bottom: 18px; }
+      .sess { padding: 20px 24px; margin-bottom: 16px; }
+      .sess .t { font-family: "JetBrains Mono", monospace; font-size: 19px; color: var(--dim2); }
+      .sess .m { font-size: 26px; margin-top: 8px; }
+      .note { font-family: "JetBrains Mono", monospace; font-size: 22px; padding: 14px 18px; margin-top: 12px; border-radius: 10px;
+        background: #12121a; box-shadow: 0 0 0 1px rgba(38,255,224,.35); color: #dffcf7; }
+      .files { display: flex; gap: 14px; flex-wrap: wrap; }
+      .file { font-family: "JetBrains Mono", monospace; font-size: 22px; padding: 12px 16px; border-radius: 8px; background: #14141c;
+        box-shadow: 0 0 0 1px var(--line); }
+      .file.new { box-shadow: 0 0 0 1px rgba(38,255,224,.6), 0 0 26px rgba(38,255,224,.18); color: #dffcf7; }
+      .dreamarrow { font-family: "JetBrains Mono", monospace; font-size: 24px; color: var(--teal); margin: 22px 0; }
+      .src { font-family: "JetBrains Mono", monospace; font-size: 17px; color: var(--dim); margin-top: 14px; }
+
+      /* S9 breather */
+      #s9line { position: absolute; left: 660px; top: 540px; width: 600px; height: 2px; background: var(--accent); transform-origin: center; }
+      #s9word { position: absolute; left: 0; right: 0; top: 480px; text-align: center; font-family: "JetBrains Mono", monospace;
+        font-size: 30px; letter-spacing: .4em; color: var(--dim2); }
+      #s9brief { position: absolute; left: 0; right: 0; top: 580px; text-align: center; font-family: "JetBrains Mono", monospace;
+        font-size: 22px; color: var(--dim); }
+
+      /* S10 ship */
+      .shipthumb { position: absolute; left: 230px; top: 200px; width: 340px; height: 605px; border-radius: 30px; overflow: hidden;
+        box-shadow: 0 0 0 8px #1b1b22, 0 0 80px rgba(38,255,224,.25); }
+      .shipthumb img { width: 100%; height: 100%; object-fit: cover; }
+      .shipped { position: absolute; left: 245px; top: 830px; font-family: "JetBrains Mono", monospace; font-size: 22px; color: #08080B;
+        background: var(--teal); padding: 8px 16px; border-radius: 6px; }
+      .wm { position: absolute; left: 720px; top: 300px; }
+      .wm .a { font-size: 44px; font-weight: 700; color: var(--dim2); letter-spacing: -0.02em; }
+      .wm .b { font-size: 116px; font-weight: 900; letter-spacing: -0.045em; line-height: 1.0; margin-top: 6px;
+        text-shadow: 0 0 60px rgba(94,106,210,.55); }
+      .wm .c { font-size: 38px; font-weight: 600; margin-top: 30px; color: var(--fg); }
+      .wm .c em { font-style: normal; color: var(--teal); }
+      .wm .d { font-family: "JetBrains Mono", monospace; font-size: 26px; color: var(--accent-text); margin-top: 34px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="76" data-width="1920" data-height="1080">
+
+      <!-- global background (track 0, full length) -->
+      <div id="bg" class="clip" data-start="0" data-duration="76" data-track-index="0">
+        <div class="grid"></div>
+        <div id="b1" class="blob" data-layout-allow-overflow></div><div id="b2" class="blob" data-layout-allow-overflow></div><div id="b3" class="blob" data-layout-allow-overflow></div>
+      </div>
+
+      <!-- 1 · BRIEF (0–5) -->
+      <div id="s1" class="clip" data-start="0" data-duration="5" data-track-index="1">
+        <div class="kicker">01 · <b>BRIEF</b></div>
+        <div id="s1card" class="card brief" style="left:470px; top:270px;">
+          <div class="hdr"><span>BRIEF · NORTHBREW</span><span id="s1due" class="chip-due">DUE FRIDAY</span></div>
+          <div id="s1txt" class="txt"></div>
+          <div id="s1who" class="who"><b>Maya</b> · Growth marketer, Northbrew</div>
+        </div>
+        <div id="s1line" class="line">Maya needs a launch ad for Northbrew. <em>By Friday.</em></div>
+      </div>
+
+      <!-- 2 · GLUE (5–12) -->
+      <div id="s2" class="clip" data-start="5" data-duration="7" data-track-index="1">
+        <div class="kicker">02 · <b>GLUE</b></div>
+        <div id="s2card" class="card brief" style="left:470px; top:380px;">
+          <div class="hdr"><span>BRIEF · NORTHBREW</span><span class="chip-due">DUE FRIDAY</span></div>
+          <div class="txt">A 9:16 ad for Northbrew cold brew — rooftop at sunrise</div>
+        </div>
+        <div class="gchip gc" style="left:220px; top:200px;"><i>✕</i>agent loop</div>
+        <div class="gchip gc" style="left:640px; top:170px;"><i>✕</i>sandbox infra</div>
+        <div class="gchip gc" style="left:1080px; top:200px;"><i>✕</i>file storage</div>
+        <div class="gchip gc" style="left:1480px; top:260px;"><i>✕</i>retries &amp; errors</div>
+        <div class="gchip gc" style="left:170px; top:620px;"><i>✕</i>job polling</div>
+        <div class="gchip gc" style="left:560px; top:660px;"><i>✕</i>session state</div>
+        <div class="gchip gc" style="left:1000px; top:640px;"><i>✕</i>memory database</div>
+        <div class="gchip gc" style="left:1440px; top:600px;"><i>✕</i>event streaming</div>
+        <div id="s2line" class="line">Building an agent usually means building <em>everything around the model.</em></div>
+      </div>
+
+      <!-- 3 · MANAGED (12–20) -->
+      <div id="s3" class="clip" data-start="12" data-duration="8" data-track-index="1">
+        <div class="kicker">03 · <b>MANAGED</b></div>
+        <div id="s3prod" class="card prod">BytePlus ModelArk · <span>Managed Agents</span></div>
+        <div class="boxes">
+          <div class="card box" id="bx1"><div class="t">01</div><div class="n">Agent</div><div class="d">model · instructions · tools · skills</div></div>
+          <div class="arrow ar">→</div>
+          <div class="card box" id="bx2"><div class="t">02</div><div class="n">Environment</div><div class="d">cloud sandbox · packages · network</div></div>
+          <div class="arrow ar">→</div>
+          <div class="card box" id="bx3"><div class="t">03</div><div class="n">Session</div><div class="d">one task · its files · its memory</div></div>
+          <div class="arrow ar">→</div>
+          <div class="card box" id="bx4"><div class="t">04</div><div class="n">Events</div><div class="d">live stream of every step</div></div>
+        </div>
+        <div id="s3line" class="line">BytePlus ModelArk Managed Agents <em>runs the whole loop</em> for you.</div>
+      </div>
+
+      <!-- 4 · STUDIO (20–36) -->
+      <div id="s4" class="clip" data-start="20" data-duration="16" data-track-index="1">
+        <div class="kicker">04 · <b>STUDIO</b> — AI Video Studio demo, live run</div>
+        <div id="s4win" class="card win">
+          <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="ttl">AI Video Studio · Seedance Managed Agent</span></div>
+          <div class="feed">
+            <div class="row" id="f1"><span class="ic">👤</span><span class="ds mono" style="font-size:22px">A 9:16 ad for Northbrew cold brew — rooftop at sunrise</span></div>
+            <div class="row" id="f2"><span class="ic">🔧</span><span class="nm">Write</span><span class="ds">storyboard.md</span><span class="ok">✓</span></div>
+            <div class="row" id="f3"><span class="ic">🎨</span><span class="nm">GenImage</span><span class="ds">keyframe · Seedream</span><span class="ok">✓</span></div>
+            <div class="row" id="f4"><span class="ic">🎬</span><span class="nm">GenVideo</span><span class="ds">5 s clip · Seedance</span><span id="s4pill" class="pill">queued</span></div>
+            <div class="row" id="f5"><span class="ic">👁</span><span class="nm">ViewMedia</span><span class="ds">“consistent can, clean wordmark, no warping”</span><span class="ok">✓</span></div>
+            <div class="row" id="f6"><span class="ic">📦</span><span class="nm">final.mp4</span><span class="ds">1080×1920 · 5 s · delivered</span><span class="ok">✓</span></div>
+          </div>
+        </div>
+        <div id="s4phone" class="phone"><img src="assets/keyframe.jpg" alt="keyframe" /></div>
+        <div id="s4vlabel" class="vlabel">keyframe_shot1.png</div>
+        <div id="s4line" class="line">One brief in. Storyboard, keyframe, clip — <em>checked and delivered.</em></div>
+      </div>
+      <!-- the real final.mp4 from the live run, playing inside the phone -->
+      <video id="s4video" class="clip vid" data-start="30.5" data-duration="5" data-track-index="2" src="assets/final.mp4" muted playsinline></video>
+
+      <!-- 5 · HARNESS (36–44) -->
+      <div id="s5" class="clip" data-start="36" data-duration="8" data-track-index="1">
+        <div class="kicker">05 · <b>HARNESS</b></div>
+        <div id="s5core" class="card core"><div class="n">Seedance Managed Agent</div>
+          <div class="s">ultra_vision_agent_preview</div><div class="fchip">final.mp4</div></div>
+        <div class="card mod" id="m1" style="left:110px; top:190px;"><div class="h"><i>🖥</i>Sandbox</div><div class="d">Linux · /mnt/session/outputs</div></div>
+        <div class="card mod" id="m2" style="left:110px; top:380px;"><div class="h"><i>🔧</i>Tools</div><div class="d">bash · web · GenImage · GenVideo</div></div>
+        <div class="card mod" id="m3" style="left:110px; top:570px;"><div class="h"><i>📡</i>Live events</div><div class="d">SSE · tool_use · agent.message</div></div>
+        <div class="card mod" id="m4" style="left:1390px; top:190px;"><div class="h"><i>✋</i>Approvals</div><div class="d">always_ask → Allow / Deny</div></div>
+        <div class="card mod" id="m5" style="left:1390px; top:380px;"><div class="h"><i>🛠</i>Custom tools</div><div class="d">your APIs, run by your app</div></div>
+        <div class="card mod" id="m6" style="left:1390px; top:570px;"><div class="h"><i>🗜</i>Compaction</div><div class="d">summarises past 192k tokens</div></div>
+        <div id="s5line" class="line">The <em>harness</em> is built in — sandbox, tools, live events, approvals, your own tools.</div>
+      </div>
+
+      <!-- 6 · BACKGROUND (44–51) -->
+      <div id="s6" class="clip" data-start="44" data-duration="7" data-track-index="1">
+        <div class="kicker">06 · <b>BACKGROUND</b></div>
+        <div id="s6task" class="card task">
+          <div class="h">GET /sessions/{id}/tasks</div>
+          <div class="n">video_generate</div>
+          <div class="h" style="margin-top:8px">Seedance · 5 s · 9:16</div>
+          <span id="s6pill" class="pill">queued</span>
+          <div class="prog"><i id="s6prog"></i></div>
+          <div id="s6chip" class="fchip">final.mp4</div>
+        </div>
+        <div class="card stream" id="s6stream">
+          <div class="h">LIVE EVENT STREAM</div>
+          <div class="ev" id="e1"><b>agent.message</b> clip is rendering in the background…</div>
+          <div class="ev" id="e2"><b>tool_use</b> Bash · ffmpeg -version</div>
+          <div class="ev" id="e3"><b>agent.thinking</b> plan the final packaging</div>
+          <div class="ev" id="e4"><b>tool_use</b> task_get · task-…10976</div>
+          <div class="ev" id="e5"><b>tool_use</b> ViewMedia · shot1_northbrew.mp4</div>
+        </div>
+        <div id="s6line" class="line">Slow jobs run as <em>background tasks</em> — the agent keeps working.</div>
+      </div>
+
+      <!-- 7 · TEAM (51–59) -->
+      <div id="s7" class="clip" data-start="51" data-duration="8" data-track-index="1">
+        <div class="kicker">07 · <b>TEAM</b> — Sales Lead Team demo, live run</div>
+        <div class="card node lead" id="nl" style="left:150px; top:420px;">🧭 Lead<small>main thread</small></div>
+        <div class="wire w1" style="left:330px; top:455px; width:200px; transform: rotate(-38deg);"></div>
+        <div class="wire w1" style="left:330px; top:455px; width:180px; transform: rotate(-13deg);"></div>
+        <div class="wire w1" style="left:330px; top:455px; width:180px; transform: rotate(13deg);"></div>
+        <div class="wire w1" style="left:330px; top:455px; width:200px; transform: rotate(38deg);"></div>
+        <div class="card node rs" style="left:530px; top:270px;">🔎 Researcher<small>Traveloka</small></div>
+        <div class="card node rs" style="left:530px; top:380px;">🔎 Researcher<small>Carousell</small></div>
+        <div class="card node rs" style="left:530px; top:490px;">🔎 Researcher<small>GCash</small></div>
+        <div class="card node rs" style="left:530px; top:600px;">🔎 Researcher<small>Moonton</small></div>
+        <div class="wire w2" style="left:790px; top:455px; width:150px;"></div>
+        <div class="card node sc" style="left:950px; top:420px;">📈 Scorer<small>ICP fit · tiers</small></div>
+        <div class="wire w3" style="left:1150px; top:455px; width:120px;"></div>
+        <div class="card node wr" style="left:1280px; top:300px;">✍️ Writer</div>
+        <div class="card node wr" style="left:1280px; top:390px;">✍️ Writer</div>
+        <div class="card node wr" style="left:1280px; top:480px;">✍️ Writer</div>
+        <div class="card node wr" style="left:1280px; top:570px;">✍️ Writer</div>
+        <div class="counter"><div class="k">THREADS</div><div class="v" id="s7count">1</div><div class="s">one session</div></div>
+        <div id="s7line" class="line">Need a team? A lead agent fans out sub-agents — <em>10 threads, one session.</em></div>
+      </div>
+
+      <!-- 8 · REMEMBER (59–68) -->
+      <div id="s8" class="clip" data-start="59" data-duration="9" data-track-index="1">
+        <div class="kicker">08 · <b>REMEMBER</b></div>
+        <div class="col" style="left:96px;">
+          <div class="h">MEMORY STORE · ACROSS SESSIONS</div>
+          <div class="card sess" id="ss1"><div class="t">SESSION 1 · MONDAY</div>
+            <div class="m mono" style="font-size:22px">A 9:16 ad for Northbrew cold brew — rooftop at sunrise</div>
+            <div class="note" id="mnote">memory_write brand.md — matte black can · NORTHBREW wordmark · sunrise light</div></div>
+          <div class="card sess" id="ss2"><div class="t">SESSION 2 · NEXT WEEK — fresh sandbox, empty chat</div>
+            <div class="m">“Make a 1:1 version for LinkedIn.”</div>
+            <div class="note" id="mrecall">memory_read brand.md ✓ — remembered</div></div>
+        </div>
+        <div class="col" style="left:1000px;">
+          <div class="h">DREAM · CONSOLIDATE IN THE BACKGROUND</div>
+          <div class="files" id="dbefore"><span class="file">profile.md</span><span class="file">devices.md</span><span class="file">issues/vpn.md</span></div>
+          <div class="dreamarrow" id="darrow">🌙 Dream · 2 sessions + 1 store → new store</div>
+          <div class="files" id="dafter"><span class="file new">profile.md</span><span class="file new">issues/vpn.md</span><span class="file new">open-items.md</span></div>
+          <div class="src">from the live helpdesk demo run · ~2 min</div>
+        </div>
+        <div id="s8line" class="line">Memory carries across sessions. <em>Dream</em> tidies it while you're away.</div>
+      </div>
+
+      <!-- 9 · LATER (68–70) breather -->
+      <div id="s9" class="clip" data-start="68" data-duration="2" data-track-index="1">
+        <div id="s9word">FRIDAY</div>
+        <div id="s9line"></div>
+        <div id="s9brief">A 9:16 ad for Northbrew cold brew — rooftop at sunrise</div>
+      </div>
+
+      <!-- 10 · SHIP (70–76) -->
+      <div id="s10" class="clip" data-start="70" data-duration="6" data-track-index="1">
+        <div class="kicker">09 · <b>SHIP</b></div>
+        <div id="s10thumb" class="shipthumb"><img src="assets/keyframe.jpg" alt="final" /></div>
+        <div id="s10ship" class="shipped">✓ SHIPPED · final.mp4</div>
+        <div class="wm" id="s10wm">
+          <div class="a" id="w1">BytePlus ModelArk</div>
+          <div class="b" id="w2">Managed Agents</div>
+          <div class="c" id="w3">You write the brief. <em>Managed Agents runs the loop.</em></div>
+          <div class="d" id="w4">github.com/ankssri/ByteDance-Manage-Agent</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      gsap.registerPlugin(TextPlugin);
+      const tl = gsap.timeline({ paused: true });
+      const IN = { opacity: 0, y: 24, scale: 0.97 };
+      const TO = (d = 0.55) => ({ opacity: 1, y: 0, scale: 1, duration: d, ease: "power3.out" });
+      const line = (id, at) => tl.fromTo(id, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, at);
+
+      /* background drift — continuous, sine.inOut */
+      tl.to("#b1", { x: 380, y: 160, duration: 38, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+      tl.to("#b2", { x: -300, y: -120, duration: 38, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+      tl.to("#b3", { x: -260, y: 120, scale: 1.2, duration: 38, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+
+      /* 1 · BRIEF (0–5) */
+      tl.fromTo("#s1card", { opacity: 0, y: 40, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 0.3);
+      tl.to("#s1txt", { text: "A 9:16 ad for Northbrew cold brew — rooftop at sunrise", duration: 1.6, ease: "power1.inOut" }, 0.9);
+      tl.fromTo("#s1due", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)" }, 2.6);
+      tl.to("#s1due", { scale: 1.12, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" }, 3.1);
+      tl.fromTo("#s1who", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 2.9);
+      line("#s1line", 1.4);
+      tl.fromTo("#s1card", { rotation: 0 }, { rotation: 0.4, duration: 3, ease: "sine.inOut" }, 1.5);
+
+      /* 2 · GLUE (5–12) */
+      tl.fromTo("#s2card", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 5.1);
+      tl.fromTo("#s2 .gc", { opacity: 0, y: -120, rotation: -6 },
+        { opacity: 1, y: 0, rotation: 0, duration: 0.55, ease: "back.out(1.6)", stagger: 0.32 }, 5.6);
+      tl.to("#s2card", { opacity: 0.3, scale: 0.92, filter: "blur(2px)", duration: 1.2, ease: "power2.inOut" }, 8.6);
+      tl.to("#s2 .gc", { x: "random(-14, 14)", y: "random(-10, 10)", duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 8.4);
+      line("#s2line", 6.4);
+
+      /* 3 · MANAGED (12–20) */
+      tl.fromTo("#s3prod", { opacity: 0, y: -30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(1.5)" }, 12.3);
+      ["#bx1", "#bx2", "#bx3", "#bx4"].forEach((b, i) => {
+        tl.fromTo(b, IN, TO(0.55), 13.4 + i * 0.9);
+        tl.fromTo(b, { boxShadow: "0 0 0 1px rgba(255,255,255,.06)" },
+          { boxShadow: "0 0 0 1px rgba(38,255,224,.6), 0 0 40px rgba(38,255,224,.2)", duration: 0.4, ease: "expo.out" }, 13.7 + i * 0.9);
+      });
+      tl.fromTo("#s3 .ar", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out", stagger: 0.9 }, 14.0);
+      line("#s3line", 16.8);
+      tl.fromTo("#s3 .boxes", { scale: 1 }, { scale: 1.03, duration: 3.5, ease: "power1.inOut" }, 16.3);
+
+      /* 4 · STUDIO (20–36) */
+      tl.fromTo("#s4win", { opacity: 0, y: 40, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 20.2);
+      tl.fromTo("#s4phone", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 20.5);
+      tl.set("#s4phone img", { opacity: 0 }, 20);
+      ["#f1", "#f2", "#f3", "#f4", "#f5", "#f6"].forEach((r, i) => {
+        const at = [20.9, 22.4, 24.0, 25.8, 28.8, 34.4][i];
+        tl.fromTo(r, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, at);
+      });
+      tl.fromTo("#s4phone img", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }, 24.4);
+      tl.fromTo("#s4vlabel", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 24.7);
+      tl.set("#s4pill", { text: "running", background: "#3a3010", color: "#FFB547" }, 26.6);
+      tl.to("#s4pill", { scale: 1.08, duration: 0.4, yoyo: true, repeat: 3, ease: "sine.inOut" }, 26.7);
+      tl.set("#s4pill", { text: "succeeded", background: "#0f3324", color: "#3DDC84" }, 28.3);
+      tl.fromTo("#s4pill", { scale: 1.25 }, { scale: 1, duration: 0.35, ease: "back.out(2.2)" }, 28.3);
+      tl.set("#s4vlabel", { text: "▶ final.mp4 · 1080×1920 · 5 s" }, 30.5);
+      tl.fromTo("#s4video", { opacity: 0, scale: 0.98 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 30.5);
+      line("#s4line", 21.6);
+      tl.fromTo("#s4phone", { boxShadow: "0 0 0 10px #1b1b22, 0 0 60px rgba(94,106,210,.25)" },
+        { boxShadow: "0 0 0 10px #1b1b22, 0 0 110px rgba(38,255,224,.4)", duration: 2.5, ease: "sine.inOut" }, 30.6);
+
+      /* 5 · HARNESS (36–44) */
+      tl.fromTo("#s5core", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.5)" }, 36.2);
+      ["#m1", "#m2", "#m3", "#m4", "#m5", "#m6"].forEach((m, i) => {
+        tl.fromTo(m, { opacity: 0, x: i < 3 ? -40 : 40 }, { opacity: 1, x: 0, duration: 0.5, ease: i % 2 ? "back.out(1.5)" : "power3.out" }, 37.0 + i * 0.7);
+        tl.fromTo(m, { boxShadow: "0 0 0 1px rgba(255,255,255,.06)" },
+          { boxShadow: "0 0 0 1px rgba(38,255,224,.55), 0 0 40px rgba(38,255,224,.18)", duration: 0.35, ease: "expo.out" }, 37.3 + i * 0.7);
+      });
+      line("#s5line", 37.4);
+      tl.fromTo("#s5core", { y: 0 }, { y: -8, duration: 3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 38);
+
+      /* 6 · BACKGROUND (44–51) */
+      tl.fromTo("#s6task", IN, TO(0.55), 44.2);
+      tl.fromTo("#s6stream", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 44.5);
+      tl.set("#s6chip", { opacity: 0 }, 44);
+      tl.set("#s6pill", { text: "running", background: "#3a3010", color: "#FFB547" }, 45.4);
+      tl.to("#s6prog", { scaleX: 1, duration: 3.6, ease: "power1.inOut" }, 45.4);
+      ["#e1", "#e2", "#e3", "#e4", "#e5"].forEach((e, i) =>
+        tl.fromTo(e, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 45.6 + i * 0.75));
+      tl.set("#s6pill", { text: "succeeded", background: "#0f3324", color: "#3DDC84" }, 49.0);
+      tl.fromTo("#s6pill", { scale: 1.25 }, { scale: 1, duration: 0.35, ease: "back.out(2.2)" }, 49.0);
+      tl.fromTo("#s6chip", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 49.3);
+      line("#s6line", 45.0);
+
+      /* 7 · TEAM (51–59) */
+      tl.fromTo("#nl", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 51.2);
+      tl.fromTo("#s7 .w1", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.5, ease: "power3.out", stagger: 0.08 }, 52.0);
+      tl.fromTo("#s7 .rs", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "back.out(1.5)", stagger: 0.09 }, 52.3);
+      tl.to("#s7 .rs", { boxShadow: "0 0 0 1px rgba(38,255,224,.5), 0 0 30px rgba(38,255,224,.18)", duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 53.2);
+      tl.fromTo("#s7 .w2", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.45, ease: "power3.out" }, 54.4);
+      tl.fromTo("#s7 .sc", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 54.7);
+      tl.fromTo("#s7 .w3", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.45, ease: "power3.out" }, 55.6);
+      tl.fromTo("#s7 .wr", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out", stagger: 0.09 }, 55.9);
+      // thread counter steps in sync with each wave of sub-agents: lead 1 → +4 researchers → +scorer → +4 writers
+      [[51.0, "1"], [52.8, "5"], [55.0, "6"], [56.5, "10"]].forEach(([at, v]) => {
+        tl.set("#s7count", { text: v }, at);
+        tl.fromTo("#s7count", { scale: 1.18 }, { scale: 1, duration: 0.35, ease: "back.out(2.2)", transformOrigin: "right center" }, at);
+      });
+      line("#s7line", 52.6);
+
+      /* 8 · REMEMBER (59–68) */
+      tl.fromTo("#ss1", IN, TO(0.55), 59.3);
+      tl.fromTo("#mnote", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 60.3);
+      tl.fromTo("#ss2", IN, TO(0.55), 61.6);
+      tl.fromTo("#mrecall", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 62.6);
+      tl.fromTo("#mrecall", { boxShadow: "0 0 0 1px rgba(38,255,224,.35)" }, { boxShadow: "0 0 0 1px rgba(38,255,224,.9), 0 0 30px rgba(38,255,224,.3)", duration: 0.4, ease: "expo.out" }, 62.9);
+      tl.fromTo("#dbefore .file", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", stagger: 0.08 }, 60.0);
+      tl.fromTo("#darrow", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 63.6);
+      tl.fromTo("#dafter .file", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)", stagger: 0.12 }, 64.6);
+      tl.to("#dbefore .file", { opacity: 0.35, duration: 0.6, ease: "power2.inOut" }, 64.4);
+      line("#s8line", 59.8);
+
+      /* 9 · LATER (68–70) breather */
+      tl.fromTo("#s9line", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.8, ease: "power2.inOut" }, 68.1);
+      tl.fromTo("#s9word", { opacity: 0, y: 12, letterSpacing: "0.2em" }, { opacity: 1, y: 0, letterSpacing: "0.4em", duration: 0.8, ease: "power3.out" }, 68.3);
+      tl.fromTo("#s9brief", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 68.7);
+
+      /* 10 · SHIP (70–76) */
+      tl.fromTo("#s10thumb", { opacity: 0, x: -50, scale: 0.95 }, { opacity: 1, x: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 70.2);
+      tl.fromTo("#s10ship", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 70.8);
+      tl.fromTo("#w1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 71.0);
+      tl.fromTo("#w2", { opacity: 0, y: 36, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.65, ease: "power3.out" }, 71.3);
+      tl.fromTo("#w3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 72.2);
+      tl.fromTo("#w4", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 73.0);
+      tl.to("#w2", { textShadow: "0 0 90px rgba(38,255,224,.45)", duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 73.2);
+      // final scene may fade at the very end (motion rule 6 exception)
+      tl.to(["#s10wm", "#s10thumb", "#s10ship"], { opacity: 0, scale: 1.02, duration: 0.5, ease: "power2.inOut" }, 75.4);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
