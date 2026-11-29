@@ -1,0 +1,102 @@
+[
+  {
+    "id": "sthr-20261128155659-9lohaaptl8",
+    "session_id": "sesn-20261128155659-9lohaaptl8",
+    "type": "session_thread",
+    "status": "idle",
+    "agent_name": "sales-lead-264177",
+    "parent_thread_id": null,
+    "created_at": "2026-11-28T15:56:59Z",
+    "updated_at": "2026-11-28T16:04:32Z"
+  },
+  {
+    "id": "sthr-20261128155726-3x11w85u92",
+    "session_id": "sesn-20261128155659-9lohaaptl8",
+    "type": "session_thread",
+    "status": "idle",
+    "agent_name": "researcher-264177",
+    "parent_thread_id": "sthr-20261128155659-9lohaaptl8",
+    "created_at": "2026-11-28T15:57:26Z",
+    "updated_at": "2026-11-28T15:59:17Z"
+  },
+  {
+    "id": "sthr-20261128155726-3x11w85u93",
+    "session_id": "sesn-20261128155659-9lohaaptl8",
+    "type": "session_thread",
+    "status": "idle",
+    "agent_name": "researcher-264177",
+    "parent_thread_id": "sthr-20261128155659-9lohaaptl8",
+    "created_at": "2026-11-28T15:57:26Z",
+    "updated_at": "2026-11-28T15:59:46Z"
+  },
+  {
+    "id": "sthr-20261128155726-3x11w85u94",
+    "session_id": "sesn-20261128155659-9lohaaptl8",
+    "type": "session_thread",
+    "status": "idle",
+    "agent_name": "researcher-264177",
+    "parent_thread_id": "sthr-20261128155659-9lohaaptl8",
+    "created_at": "2026-11-28T15:57:26Z",
+    "updated_at": "2026-11-28T15:59:34Z"
+  },
+  {
+    "id": "sthr-20261128155726-3x11w85u95",
+    "session_id": "sesn-20261128155659-9lohaaptl8",
+    "type": "session_thread",
+    "status": "idle",
+    "agent_name": "researcher-264177",
+    "parent_thread_id": "sthr-20261128155659-9lohaaptl8",
+    "created_at": "2026-11-28T15:57:26Z",
+    "updated_at": "2026-11-28T15:59:02Z"
+  },
+  {
+    "id": "sthr-20261128160033-fcvpn9152w",
+    "session_id": "sesn-20261128155659-9lohaaptl8",
+    "type": "session_thread",
+    "status": "idle",
+    "agent_name": "scorer-264177",
+    "parent_thread_id": "sthr-20261128155659-9lohaaptl8",
+    "created_at": "2026-11-28T16:00:33Z",
+    "updated_at": "2026-11-28T16:01:44Z"
+  },
+  {
+    "id": "sthr-20261128160240-baxg32mome",
+    "session_id": "sesn-20261128155659-9lohaaptl8",
+    "type": "session_thread",
+    "status": "idle",
+    "agent_name": "writer-264177",
+    "parent_thread_id": "sthr-20261128155659-9lohaaptl8",
+    "created_at": "2026-11-28T16:02:40Z",
+    "updated_at": "2026-11-28T16:02:53Z"
+  },
+  {
+    "id": "sthr-20261128160240-baxg32momf",
+    "session_id": "sesn-20261128155659-9lohaaptl8",
+    "type": "session_thread",
+    "status": "idle",
+    "agent_name": "writer-264177",
+    "parent_thread_id": "sthr-20261128155659-9lohaaptl8",
+    "created_at": "2026-11-28T16:02:40Z",
+    "updated_at": "2026-11-28T16:02:51Z"
+  },
+  {
+    "id": "sthr-20261128160240-baxg32momg",
+    "session_id": "sesn-20261128155659-9lohaaptl8",
+    "type": "session_thread",
+    "status": "idle",
+    "agent_name": "writer-264177",
+    "parent_thread_id": "sthr-20261128155659-9lohaaptl8",
+    "created_at": "2026-11-28T16:02:40Z",
+    "updated_at": "2026-11-28T16:02:53Z"
+  },
+  {
+    "id": "sthr-20261128160240-baxg32momh",
+    "session_id": "sesn-20261128155659-9lohaaptl8",
+    "type": "session_thread",
+    "status": "idle",
+    "agent_name": "writer-264177",
+    "parent_thread_id": "sthr-20261128155659-9lohaaptl8",
+    "created_at": "2026-11-28T16:02:40Z",
+    "updated_at": "2026-11-28T16:02:51Z"
+  }
+]

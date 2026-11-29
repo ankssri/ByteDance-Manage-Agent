@@ -1,0 +1,41 @@
+{
+  "session_id": "sesn-20261128181821-j05s525gr5",
+  "title": "Video – A 9:16 social ad for 'Northbrew', a premium cold-b",
+  "status": "idle",
+  "agent": {
+    "id": "agent-20261128181821-j63hbz3tum",
+    "name": "demo-video-studio-2c251d",
+    "base_agent": "ultra_vision_agent_preview",
+    "model": {
+      "id": "deepseek-v4-1-flash-economy-261017",
+      "reasoning_effort": "high"
+    }
+  },
+  "usage": {
+    "input_tokens": 232143,
+    "output_tokens": 5335,
+    "cache_read_input_tokens": 200448,
+    "active_seconds": 393.678,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0,
+      "general_search_requests": 0,
+      "visual_search_requests": 0,
+      "video_generate": [
+        {
+          "name": "dreamina-seedance-2-5",
+          "id": "ep-m-20260807134811-gh789",
+          "requests": 1,
+          "tokens": 245025
+        }
+      ]
+    }
+  },
+  "stats": {
+    "active_seconds": 393.678,
+    "duration_seconds": 67257.137
+  },
+  "created_at": "2026-11-28T18:18:21Z",
+  "events": 83,
+  "input_files": []
+}

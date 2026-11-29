@@ -78,15 +78,16 @@ class ManagedAgentsClient:
         if r.status_code == 204 or not r.content:
             return {}
         try:
-            return r.json()
+            body = r.json()
         except ValueError:
             return {"raw": r.text}
+        return body if body is not None else {}
 
     def _paginate(self, path: str, params: dict | None = None, max_pages: int = 50) -> Iterator[dict]:
         """Follow `next_page` tokens; yields the items of each page's `data` array."""
         params = dict(params or {})
         for _ in range(max_pages):
-            page = self._req("GET", path, params=params)
+            page = self._req("GET", path, params=params) or {}
             for item in page.get("data") or page.get("items") or []:
                 yield item
             nxt = page.get("next_page")
@@ -100,6 +101,12 @@ class ManagedAgentsClient:
 
     def get_agent(self, agent_id: str) -> dict:
         return self._req("GET", f"/agents/{agent_id}")
+
+    def list_agents(self, max_pages: int = 20) -> list[dict]:
+        return list(self._paginate("/agents", {"limit": 100}, max_pages=max_pages))
+
+    def list_memory_stores(self, max_pages: int = 10) -> list[dict]:
+        return list(self._paginate("/memory_stores", {"limit": 100}, max_pages=max_pages))
 
     def list_agent_sessions(self, agent_id: str, limit: int = 20) -> list[dict]:
         page = self._req("GET", "/sessions", params={"agent_id": agent_id, "limit": limit})
@@ -168,7 +175,7 @@ class ManagedAgentsClient:
         params: dict[str, Any] = {"scope_id": session_id, "purpose": "agent", "limit": 100}
         out: list[dict] = []
         for _ in range(max_pages):
-            page = self._req("GET", "/files", params=params)
+            page = self._req("GET", "/files", params=params) or {}  # API returns `null` when there are no files
             out.extend(page.get("data") or [])
             if not page.get("has_more") or not page.get("last_id"):
                 break

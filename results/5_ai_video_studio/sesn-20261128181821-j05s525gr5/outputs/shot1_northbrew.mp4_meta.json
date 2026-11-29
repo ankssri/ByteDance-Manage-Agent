@@ -1,0 +1,115 @@
+{
+  "duration": 5.056,
+  "files": {
+    "video": "/mnt/session/outputs/shot1_northbrew.mp4"
+  },
+  "output": {
+    "resolution": "1080p",
+    "ratio": "9:16",
+    "duration": 5.056,
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "has_audio": true
+  },
+  "path": "/mnt/session/outputs/shot1_northbrew.mp4",
+  "provider_task_id": "cgt-20261129022000-88bld",
+  "ratio": "9:16",
+  "request": {
+    "generation_params": {
+      "duration": 5,
+      "generate_audio": true,
+      "model": "ep-m-20260807134811-gh789",
+      "omni_reference_task_type": "auto",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "seed": -1,
+      "watermark": false
+    },
+    "provider_request_redacted": {
+      "content": [
+        {
+          "text": "Use 图1 as the exact first frame and keep the can's design, matte black finish, condensation pattern, \"NORTHBREW\" wordmark and rooftop setting identical. 5-second cinematic product shot: slow push-in from medium shot to close-up on the can while the camera arcs gently to the left, then a subtle upward tilt at the end revealing the sunrise glow over the city skyline. Morning light intensifies, golden rim light grows along the can's edge, lens flare blooms softly. Condensation droplets shimmer; one droplet rolls slowly down the front of the can. Hazy city air drifts behind. Smooth, calm, premium energy; photorealistic, 35mm anamorphic, fine film grain, no text overlays, no morphing or warping of the can. Audio: soft ambient morning rooftop sound, distant city traffic hum, light breeze, quiet and calm.",
+          "type": "text"
+        },
+        {
+          "image_url": {
+            "url": "https://ark-ap-southeast-1-managed-agent.tos-ap-southeast-1.volces.com/managed_agent/files/3000006864/default/sesn-20261128181821-j05s525gr5/outputs/keyframe_shot1.png"
+          },
+          "role": "reference_image",
+          "type": "image_url"
+        }
+      ],
+      "duration": 5,
+      "execution_expires_after": 172800,
+      "generate_audio": true,
+      "inner_generation_options": {
+        "optimize_prompt": true
+      },
+      "model": "ep-m-20260807134811-gh789",
+      "omni_reference_task_type": "auto",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "safety_identifier": "c8daa6832f4aaec33765a5f5d74cb9022f55d618778e21ab1f9c227dd4b5183",
+      "seed": -1,
+      "watermark": false
+    },
+    "resolved_model_id": "ep-m-20260807134811-gh789",
+    "resolved_model_name": "dreamina-seedance-2-5",
+    "tool_input": {
+      "duration": 5,
+      "generate_audio": true,
+      "output_path": "/mnt/session/outputs/shot1_northbrew.mp4",
+      "prompt": "Use 图1 as the exact first frame and keep the can's design, matte black finish, condensation pattern, \"NORTHBREW\" wordmark and rooftop setting identical. 5-second cinematic product shot: slow push-in from medium shot to close-up on the can while the camera arcs gently to the left, then a subtle upward tilt at the end revealing the sunrise glow over the city skyline. Morning light intensifies, golden rim light grows along the can's edge, lens flare blooms softly. Condensation droplets shimmer; one droplet rolls slowly down the front of the can. Hazy city air drifts behind. Smooth, calm, premium energy; photorealistic, 35mm anamorphic, fine film grain, no text overlays, no morphing or warping of the can. Audio: soft ambient morning rooftop sound, distant city traffic hum, light breeze, quiet and calm.",
+      "ratio": "9:16",
+      "ref_images": [
+        "/mnt/session/outputs/keyframe_shot1.png"
+      ],
+      "resolution": "1080p"
+    }
+  },
+  "response": {
+    "final": {
+      "content": {
+        "video_url": "https://ark-acg-ap-southeast-1.tos-ap-southeast-1.volces.com/dreamina-seedance-2-5/3000006864/Video/dlb88-00022092116202-tgc_f3f5ca87ab8a0cffff00000000000000000000812200098597120/cgt-20261129022000-88bld.mp4"
+      },
+      "created_at": 1795890001,
+      "draft": false,
+      "duration": 5,
+      "execution_expires_after": 172800,
+      "framespersecond": 24,
+      "generate_audio": true,
+      "id": "cgt-20261129022000-88bld",
+      "model": "dreamina-seedance-2-5-260628",
+      "output_format": "mp4",
+      "priority": 0,
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "safety_identifier": "c8daa6832f4aaec33765a5f5d74cb9022f55d618778e21ab1f9c227dd4b5183",
+      "seed": 94584,
+      "service_tier": "default",
+      "status": "succeeded",
+      "updated_at": 1795890227,
+      "usage": {
+        "completion_tokens": 245025,
+        "total_tokens": 245025
+      }
+    }
+  },
+  "task_id": "task-20261128182000-10976",
+  "tool_params": {
+    "duration": 5,
+    "prompt": "Use 图1 as the exact first frame and keep the can's design, matte black finish, condensation pattern, \"NORTHBREW\" wordmark and rooftop setting identical. 5-second cinematic product shot: slow push-in from medium shot to close-up on the can while the camera arcs gently to the left, then a subtle upward tilt at the end revealing the sunrise glow over the city skyline. Morning light intensifies, golden rim light grows along the can's edge, lens flare blooms softly. Condensation droplets shimmer; one droplet rolls slowly down the front of the can. Hazy city air drifts behind. Smooth, calm, premium energy; photorealistic, 35mm anamorphic, fine film grain, no text overlays, no morphing or warping of the can. Audio: soft ambient morning rooftop sound, distant city traffic hum, light breeze, quiet and calm.",
+    "ratio": "9:16",
+    "ref_audios": [],
+    "ref_images": [
+      "/mnt/session/outputs/keyframe_shot1.png"
+    ],
+    "ref_videos": []
+  },
+  "type": "video",
+  "usage": {
+    "completion_tokens": 245025,
+    "total_tokens": 245025
+  }
+}

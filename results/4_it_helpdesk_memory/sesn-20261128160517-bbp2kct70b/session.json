@@ -1,0 +1,32 @@
+{
+  "session_id": "sesn-20261128160517-bbp2kct70b",
+  "title": "Helpdesk – Alex Tan",
+  "status": "idle",
+  "agent": {
+    "id": "agent-20261128160517-x5d1memvuq",
+    "name": "demo-helpdesk-5b862e",
+    "base_agent": "ark_agent_preview",
+    "model": {
+      "id": "dola-seed-2-1-turbo-260628"
+    }
+  },
+  "usage": {
+    "input_tokens": 44021,
+    "output_tokens": 1352,
+    "cache_read_input_tokens": 31456,
+    "active_seconds": 31.573,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0,
+      "general_search_requests": 0,
+      "visual_search_requests": 0
+    }
+  },
+  "stats": {
+    "active_seconds": 31.573,
+    "duration_seconds": 75244.366
+  },
+  "created_at": "2026-11-28T16:05:17Z",
+  "events": 44,
+  "input_files": []
+}

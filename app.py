@@ -100,3 +100,20 @@ else:
                 st.error(f"HTTP {e.status}: {e.message}")
             except Exception as e:  # network / TLS problems
                 st.error(f"Error ({type(e).__name__}): {str(e)[:200]}. If this is a network/TLS error, check your VPN and retry.")
+
+# ---------------------------------------------------------------- export
+st.markdown("### 📥 Export results")
+st.caption("Finds the demo agents (by name) on your account and saves the inputs, transcripts and output "
+           "files of all their sessions, plus the helpdesk memory stores, to the local `results/` folder (signed download links are removed; the API key is never written).")
+if client is not None and st.button("Export results to results/"):
+    from pathlib import Path
+
+    from export_results import discover, export_all
+
+    logs: list[str] = []
+    with st.spinner("Finding demo agents, sessions and memory stores…"):
+        sids, stores = discover(client, log=logs.append)
+    with st.spinner(f"Exporting {len(set(sids))} session(s) and {len(stores)} memory store(s)…"):
+        out = export_all(client, sids, Path(__file__).resolve().parent / "results", stores, log=logs.append)
+    st.success(f"Exported {len(out)} session(s) to results/")
+    st.code("\n".join(logs) or "(nothing to export)", language=None)

@@ -1,0 +1,32 @@
+{
+  "session_id": "sesn-20261128155153-qesgwoo2tx",
+  "title": "Research – Which Southeast Asian countries offer EV purchase incentives",
+  "status": "idle",
+  "agent": {
+    "id": "agent-20261128155153-5gq1xhkkjv",
+    "name": "demo-researcher-a27682",
+    "base_agent": "ark_agent_preview",
+    "model": {
+      "id": "dola-seed-2-1-turbo-260628"
+    }
+  },
+  "usage": {
+    "input_tokens": 278773,
+    "output_tokens": 8926,
+    "cache_read_input_tokens": 214264,
+    "active_seconds": 180.944,
+    "server_tool_use": {
+      "web_fetch_requests": 1,
+      "web_search_requests": 3,
+      "general_search_requests": 0,
+      "visual_search_requests": 0
+    }
+  },
+  "stats": {
+    "active_seconds": 180.944,
+    "duration_seconds": 76048.841
+  },
+  "created_at": "2026-11-28T15:51:53Z",
+  "events": 66,
+  "input_files": []
+}

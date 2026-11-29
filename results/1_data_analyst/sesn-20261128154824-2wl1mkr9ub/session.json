@@ -1,0 +1,42 @@
+{
+  "session_id": "sesn-20261128154824-2wl1mkr9ub",
+  "title": "Data analysis – retail_sales_2025.csv",
+  "status": "idle",
+  "agent": {
+    "id": "agent-20261128154824-7cqhhsp3ev",
+    "name": "demo-data-analyst-3469df",
+    "base_agent": "ark_agent_preview",
+    "model": {
+      "id": "dola-seed-2-1-turbo-260628"
+    }
+  },
+  "usage": {
+    "input_tokens": 90381,
+    "output_tokens": 8045,
+    "cache_read_input_tokens": 74376,
+    "active_seconds": 152.388,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0,
+      "general_search_requests": 0,
+      "visual_search_requests": 0
+    }
+  },
+  "stats": {
+    "active_seconds": 152.388,
+    "duration_seconds": 76258.215
+  },
+  "created_at": "2026-11-28T15:48:24Z",
+  "events": 42,
+  "input_files": [
+    {
+      "id": "sesrsc-20261128154825-ssxvfpjv8h",
+      "type": "file",
+      "file_id": "file-20261128234824-g6wvw",
+      "access": "read_only",
+      "mount_path": "/mnt/session/uploads/data/retail_sales_2025.csv",
+      "created_at": "2026-11-28T15:48:25Z",
+      "updated_at": "2026-11-28T15:48:25Z"
+    }
+  ]
+}

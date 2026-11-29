@@ -1,0 +1,11 @@
+{
+  "path": "/mnt/session/outputs/keyframe_shot1.png",
+  "type": "image",
+  "ratio": "9:16",
+  "tool_params": {
+    "prompt": "Vertical 9:16 photorealistic premium coffee advertisement still. A matte black aluminum can of cold brew stands on a weathered concrete rooftop ledge, occupying the lower-center of the frame, slightly angled toward camera. The can is covered in fine condensation droplets, each catching warm sunrise light, with one larger droplet mid-way down the front. Small minimal warm-white serif wordmark \"NORTHBREW\" printed on the can, subtle and clean. Behind it, a soft-focus city skyline at dawn with the sun just cresting the horizon, strong golden backlight creating a glowing rim along the can's edge and a warm lens flare. Cool blue shadows on the concrete, hazy morning air, shallow depth of field, fine film grain, 35mm anamorphic look. Calm, premium, cinematic. No extra text, no logos other than the can wordmark.",
+    "ref_image_paths": [],
+    "num": 1,
+    "ratio": "9:16"
+  }
+}

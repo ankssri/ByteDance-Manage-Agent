@@ -123,6 +123,8 @@ sessions, events, threads, files, memory stores and Dreams. Some details are eas
 
 ## Live test results (model `dola-seed-2-1-turbo-260628`)
 
+The inputs, full transcripts and every file the agents produced are in **[`results/`](results/README.md)**. They were exported with the app's *📥 Export results* button. Signed download links and invented contact details are removed.
+
 All four demos were run end to end against the real API (`ap-southeast`):
 
 | Demo | What happened | Rough cost |

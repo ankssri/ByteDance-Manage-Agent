@@ -1,0 +1,56 @@
+[
+  {
+    "task_id": "task-20261128182000-10976",
+    "tool": {
+      "name": "video_generate",
+      "tool_use_id": "call_00_gecug41dsjqy7mjn5gqezlz8",
+      "description": "Generate the single 5s 9:16 Northbrew rooftop ad clip from the keyframe"
+    },
+    "session_id": "sesn-20261128181821-j05s525gr5",
+    "session_thread_id": "sthr-20261128181821-j05s525gr5",
+    "state": "succeeded",
+    "summary": "Use 图1 as the exact first frame and keep the can's design, matte black finish, condensation pattern, \"NORTHBREW\" wordmark and rooftop setting identical. 5-second cinematic product shot: slow push-in from medium shot to close-up on the can while the camera arcs gently to the left, then a subtle upward tilt at the end revealing the sunrise glow over the city skyline. Morning light intensifies, golden rim light grows along the can's edge, lens flare blooms softly. Condensation droplets shimmer; one droplet rol",
+    "result": {
+      "status": "ok",
+      "content": [
+        {
+          "text": "Successfully generated and saved video to /mnt/session/outputs/shot1_northbrew.mp4",
+          "type": "text"
+        }
+      ],
+      "meta_info": {
+        "usage": {
+          "total_tokens": 245025,
+          "completion_tokens": 245025
+        },
+        "output": {
+          "fps": 24,
+          "ratio": "9:16",
+          "width": 1080,
+          "height": 1920,
+          "duration": 5.056,
+          "has_audio": true,
+          "resolution": "1080p"
+        },
+        "task_id": "cgt-20261129022000-88bld",
+        "meta_path": "/mnt/session/outputs/shot1_northbrew.mp4_meta.json",
+        "video_url": "<presigned URL removed>",
+        "output_path": "/mnt/session/outputs/shot1_northbrew.mp4",
+        "provider_task_id": "cgt-20261129022000-88bld",
+        "generation_params": {
+          "seed": -1,
+          "model": "ep-m-20260807134811-gh789",
+          "ratio": "9:16",
+          "duration": 5,
+          "watermark": false,
+          "resolution": "1080p",
+          "generate_audio": true,
+          "omni_reference_task_type": "auto"
+        }
+      }
+    },
+    "created_at": 1795890001130,
+    "started_at": 1795890011293,
+    "finished_at": 1795890237969
+  }
+]
