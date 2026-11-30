@@ -9,12 +9,12 @@ the platform. You start a task in the browser and watch the agent work live.
 
 **[▶ docs/managed-agents-explainer.mp4](docs/managed-agents-explainer.mp4)** (1920×1080, 60 fps, 76 s, no audio)
 
-It follows Maya at Northbrew, who needs a launch ad by Friday. The video uses the **AI Video Studio** demo as the
+It follows Jess at Northbrew, who needs a launch ad by Friday. The video uses the **AI Video Studio** demo as the
 example, with the real keyframe and `final.mp4` from the live run. It then covers the managed **harness**
 (sandbox, tools, live events, approvals, custom tools, compaction), **background tasks**, **sub-agents**
 (10 threads in one session), and **memory with Dream**.
 
-It's built as HTML and GSAP motion graphics, rendered with HyperFrames; the source is in [`explainer/`](explainer/).
+It's built as HTML and GSAP motion graphics, rendered with HyperFrames; the source is in [`explainer/`](explainer/). A timed voice-over script is in [`explainer/voiceover-script.md`](explainer/voiceover-script.md).
 To re-render, run `npm install`, then `python3 render_chunks.py`. The script renders in ≤ 9 s chunks and
 checks each one, because long HyperFrames renders came out vertically squashed on the test Mac.
 

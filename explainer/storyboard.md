@@ -8,7 +8,7 @@
 
 | # | Time | Frame | What happens on screen | On-screen line |
 |---|---|---|---|---|
-| 1 | 0–5 s | **BRIEF** | A brief card types itself in. A "Friday" deadline chip pulses. | "Maya needs a launch ad for Northbrew. By Friday." |
+| 1 | 0–5 s | **BRIEF** | A brief card types itself in. A "Friday" deadline chip pulses. | "Jess needs a launch ad for Northbrew. By Friday." |
 | 2 | 5–12 s | **GLUE** | The brief is buried under falling "DIY plumbing" chips: agent loop, sandbox, file storage, retries, polling, state, memory. | "Building an agent usually means building everything around the model." |
 | 3 | 12–20 s | **MANAGED** | The chips collapse into one card. A 4-box diagram lights up: Agent → Environment → Session → Events. | "BytePlus ModelArk Managed Agents runs the whole loop for you." |
 | 4 | 20–36 s | **STUDIO** | App window: brief → `storyboard.md` → `GenImage` (**the real Northbrew keyframe appears**) → `GenVideo` task *running → succeeded* → `ViewMedia` check ✓ → **the real `final.mp4` plays**. | "One brief in. Storyboard, Seedream keyframe, Seedance clip — checked and delivered." |
@@ -17,13 +17,13 @@
 | 7 | 51–59 s | **TEAM** | A lead node fans out 4 Researchers in parallel, then a Scorer, then 4 Writers. A counter climbs to **10 threads** (real Demo 3 numbers). | "Need a team? A lead agent fans out sub-agents — 10 threads, one session." |
 | 8 | 59–68 s | **REMEMBER** | Session 1 writes `brand.md`; session 2 recalls it. A Dream merges 3 scattered notes into 1 clean profile. | "Memory carries across sessions. Dream tidies it while you're away." |
 | 9 | 68–70 s | **LATER** | A thin line draws, with "FRIDAY" in mono caps. | *silent: a pause so the features land* |
-| 10 | 70–76 s | **SHIP** | The `final.mp4` thumbnail gets a ✓ shipped mark, then the wordmark and GitHub link appear. | "Maya ships Friday. Build yours on BytePlus ModelArk." |
+| 10 | 70–76 s | **SHIP** | The `final.mp4` thumbnail gets a ✓ shipped mark, then the wordmark and GitHub link appear. | "Jess ships Friday. Build yours on BytePlus ModelArk." |
 
 Story arc: hook (BRIEF) → tension (GLUE) → reveal (MANAGED) → magic (STUDIO, HARNESS, BACKGROUND, TEAM, REMEMBER; 48 s, 63% of the video) → breather (LATER) → promise (SHIP).
 
 ## The canon (kept consistent in every frame)
 
-- **Protagonist:** Maya, growth marketer at Northbrew, who needs a 9:16 launch ad by Friday.
+- **Protagonist:** Jess, growth marketer at Northbrew, who needs a 9:16 launch ad by Friday.
 - **The brief:** "A 9:16 ad for Northbrew cold brew — rooftop at sunrise". This is the visual echo: it appears in frames 1, 2, 4, 8 and 9 in the same mono-font card.
 - **The agent:** Seedance Managed Agent (`ultra_vision_agent_preview`).
 - **The keyframe:** `keyframe_shot1.png`, the real image from the live run.

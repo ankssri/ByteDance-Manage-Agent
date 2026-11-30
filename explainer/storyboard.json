@@ -8,7 +8,7 @@
   "content_profile": "many-features",
   "total_duration": 76.0,
   "narrative": {
-    "protagonist": "Maya, growth marketer at Northbrew, who needs a launch ad by Friday",
+    "protagonist": "Jess, growth marketer at Northbrew, who needs a launch ad by Friday",
     "problem": "Turning one brief into a finished video normally needs an agent loop, sandbox, storage, polling and memory built by hand",
     "moment_of_magic": "The real Northbrew keyframe appears, the Seedance task flips to succeeded, and the real final.mp4 plays",
     "memorable_line": "You write the brief. Managed Agents runs the loop.",
@@ -40,7 +40,7 @@
   },
   "cast": {
     "protagonist": {
-      "name": "Maya",
+      "name": "Jess",
       "role": "Growth marketer",
       "affiliation": "Northbrew (cold-brew coffee)",
       "motivation": "Needs a polished 9:16 launch ad by Friday without an engineering team"
@@ -97,7 +97,7 @@
       "duration": 5,
       "type": "title-card",
       "tool": "hyperframes",
-      "intent": "Hook: Maya's brief card types itself in, the deadline chip pulses",
+      "intent": "Hook: Jess's brief card types itself in, the deadline chip pulses",
       "canon_used": [
         "brief",
         "protagonist"
@@ -105,7 +105,7 @@
       "transition_in": "cross-fade",
       "narration": {
         "cue_id": "01 · BRIEF",
-        "line": "Maya needs a launch ad for Northbrew. By Friday.",
+        "line": "Jess needs a launch ad for Northbrew. By Friday.",
         "silent": false
       },
       "beats": [
@@ -123,7 +123,7 @@
         },
         {
           "at": 3.6,
-          "name": "maya_label_in"
+          "name": "jess_label_in"
         }
       ]
     },
@@ -494,7 +494,7 @@
       "transition_in": "cross-fade",
       "narration": {
         "cue_id": "09 · SHIP",
-        "line": "Maya ships Friday. Build yours on BytePlus ModelArk.",
+        "line": "Jess ships Friday. Build yours on BytePlus ModelArk.",
         "silent": false
       },
       "beats": [
