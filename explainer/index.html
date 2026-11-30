@@ -180,11 +180,6 @@
         <div id="b1" class="blob" data-layout-allow-overflow></div><div id="b2" class="blob" data-layout-allow-overflow></div><div id="b3" class="blob" data-layout-allow-overflow></div>
       </div>
 
-      <!-- signature (0–3) -->
-      <div id="sig" class="clip" data-start="0" data-duration="3" data-track-index="3">
-        <div id="sigbox" class="sigbox"><div class="sn">Ankur Srivastava</div><div class="st">Solution Architect @ByteDance</div></div>
-      </div>
-
       <!-- 1 · BRIEF (0–5) -->
       <div id="s1" class="clip" data-start="0" data-duration="5" data-track-index="1">
         <div class="kicker">01 · <b>BRIEF</b></div>
@@ -366,10 +361,6 @@
       tl.to("#b1", { x: 380, y: 160, duration: 38, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
       tl.to("#b2", { x: -300, y: -120, duration: 38, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
       tl.to("#b3", { x: -260, y: 120, scale: 1.2, duration: 38, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
-
-      /* signature (0–3) */
-      tl.fromTo("#sigbox", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.3);
-      tl.to("#sigbox", { opacity: 0, duration: 0.4, ease: "power2.in" }, 2.55);
 
       /* 1 · BRIEF (0–5) */
       tl.fromTo("#s1card", { opacity: 0, y: 40, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 0.3);

@@ -13,14 +13,26 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-CHUNKS = [(0, 5), (5, 12), (12, 20), (20, 28), (28, 36), (36, 44), (44, 51), (51, 59), (59, 68), (68, 76)]  # ≤ 9 s each (longer renders get squashed on this machine)
-FPS = sys.argv[1] if len(sys.argv) > 1 else "60"
-QUALITY = sys.argv[2] if len(sys.argv) > 2 else "high"
+import argparse
+ap = argparse.ArgumentParser()
+ap.add_argument("--src", default="index.html")
+ap.add_argument("--chunks", default="0-5,5-12,12-20,20-28,28-36,36-44,44-51,51-59,59-68,68-76",
+                help="comma-separated a-b ranges, each ≤ 9 s (longer renders get squashed on this machine)")
+ap.add_argument("--out", default="dist/main.mp4")
+ap.add_argument("--only", default="", help="re-render only these chunk indices (e.g. 0,3); reuse the others")
+ap.add_argument("--fps", default="60")
+ap.add_argument("--quality", default="high")
+args = ap.parse_args()
+CHUNKS = [tuple(float(x) if "." in x else int(x) for x in c.split("-")) for c in args.chunks.split(",")]
+FPS, QUALITY = args.fps, args.quality
+ONLY = {int(i) for i in args.only.split(",") if i}
+TOTAL = CHUNKS[-1][1]
 
-src = (ROOT / "index.html").read_text()
-work = ROOT / "chunks"
-shutil.rmtree(work, ignore_errors=True)
-work.mkdir()
+src = (ROOT / args.src).read_text()
+work = ROOT / ("chunks" if args.src == "index.html" else "chunks_" + Path(args.src).stem)
+if not ONLY:
+    shutil.rmtree(work, ignore_errors=True)
+work.mkdir(exist_ok=True)
 
 
 def shift_clips(html: str, a: float, b: float) -> str:
@@ -56,11 +68,17 @@ def squashed_samples(mp4: Path) -> list:
 parts = []
 for i, (a, b) in enumerate(CHUNKS):
     d = work / f"c{i}"
+    out = d / "out.mp4"
+    if ONLY and i not in ONLY:
+        assert out.exists(), f"chunk {i} has no earlier render to reuse"
+        parts.append(out)
+        continue
+    shutil.rmtree(d, ignore_errors=True)
     d.mkdir()
     for f in ("package.json", "hyperframes.json", "meta.json"):
         shutil.copy(ROOT / f, d / f)
     shutil.copytree(ROOT / "assets", d / "assets")
-    html = src.replace('data-composition-id="main" data-start="0" data-duration="76"',
+    html = src.replace(f'data-composition-id="main" data-start="0" data-duration="{TOTAL}"',
                        f'data-composition-id="main" data-start="0" data-duration="{b - a}"')
     html = shift_clips(html, a, b)
     # wrap the master timeline: chunk time t -> composition time a + t
@@ -69,7 +87,6 @@ for i, (a, b) in enumerate(CHUNKS):
                         f'      outer.add(tl.tweenFromTo({a}, {b}, {{ duration: {b - a}, ease: "none" }}), 0);\n'
                         f'      window.__timelines["main"] = outer;')
     (d / "index.html").write_text(html)
-    out = d / "out.mp4"
     for attempt in range(1, 5):
         print(f"chunk {i}: {a}-{b}s (attempt {attempt}) …", flush=True)
         r = subprocess.run(["npx", "--yes", "hyperframes@0.4.43", "render", ".", "--fps", FPS, "--quality", QUALITY,
@@ -89,5 +106,5 @@ lst = work / "list.txt"
 lst.write_text("".join(f"file '{p}'\n" for p in parts))
 (ROOT / "dist").mkdir(exist_ok=True)
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
-                "-c", "copy", str(ROOT / "dist" / "main.mp4")], check=True)
-print("joined → dist/main.mp4")
+                "-c", "copy", str(ROOT / args.out)], check=True)
+print(f"joined → {args.out}")

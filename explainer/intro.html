@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/TextPlugin.min.js"></script>
+    <style>
+      *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+      :root {
+        --bg: #08080B; --bg2: #14141A; --fg: #F2F2F4; --dim: #8A8A96; --dim2: #A8A8B4; --accent-text: #9AA3F5;
+        --accent: #5E6AD2; --teal: #26FFE0; --card: #101016; --line: rgba(255,255,255,.08);
+        --green: #3DDC84; --amber: #FFB547;
+        --inter: "Inter", -apple-system, system-ui, sans-serif;
+        --mono: "JetBrains Mono", ui-monospace, monospace;
+      }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg);
+        font-family: "Inter", sans-serif; color: var(--fg); -webkit-font-smoothing: antialiased; }
+      .clip { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; }
+
+      /* ---------- global animated background ---------- */
+      #bg { background: linear-gradient(180deg, #08080B 0%, #14141A 100%); overflow: hidden; }
+      .blob { position: absolute; border-radius: 50%; filter: blur(110px); opacity: .32; }
+      #b1 { width: 900px; height: 900px; background: #5E6AD2; left: -260px; top: -320px; }
+      #b2 { width: 700px; height: 700px; background: #26FFE0; right: -260px; bottom: -300px; opacity: .10; }
+      #b3 { width: 600px; height: 600px; background: #3b2f8f; left: 55%; top: 30%; opacity: .25; }
+      .grid { position: absolute; inset: 0; opacity: .07;
+        background-image: linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px),
+                          linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px);
+        background-size: 80px 80px; }
+
+      /* ---------- shared scene parts ---------- */
+      .kicker { position: absolute; top: 64px; left: 96px; font-family: "JetBrains Mono", monospace; font-size: 22px;
+        letter-spacing: .14em; color: var(--accent-text); text-transform: uppercase; }
+      .kicker b { color: var(--teal); font-weight: 600; }
+      .line { position: absolute; left: 0; right: 0; top: 880px; text-align: center; font-size: 50px;
+        font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; padding: 0 160px; }
+      .line em { font-style: normal; color: var(--teal); text-shadow: 0 0 24px rgba(38,255,224,.45); }
+      .card { background: var(--card); border-radius: 14px;
+        box-shadow: 0 0 0 1px var(--line), 0 1px 3px rgba(0,0,0,.4); }
+      .mono { font-family: "JetBrains Mono", monospace; }
+
+      /* brief card (the echo) */
+      .brief { position: absolute; width: 980px; padding: 30px 36px; }
+      .brief .hdr { font-family: "JetBrains Mono", monospace; font-size: 20px; letter-spacing: .12em; color: var(--dim2);
+        text-transform: uppercase; display: flex; justify-content: space-between; }
+      .brief .txt { font-family: "JetBrains Mono", monospace; font-size: 34px; margin-top: 18px; color: var(--fg); min-height: 48px; }
+      .chip-due { font-family: "JetBrains Mono", monospace; font-size: 20px; color: #08080B; background: var(--teal);
+        padding: 6px 14px; border-radius: 6px; letter-spacing: .08em; }
+      .who { font-size: 26px; color: var(--dim2); margin-top: 22px; }
+      .who b { color: var(--fg); }
+
+      /* S2 glue chips */
+      .gchip { position: absolute; font-family: "JetBrains Mono", monospace; font-size: 26px; padding: 14px 22px;
+        background: #17171f; border-radius: 10px; color: #d8d8e0;
+        box-shadow: 0 0 0 1px rgba(255,90,90,.25); }
+      .gchip i { font-style: normal; color: #ff6b6b; margin-right: 10px; }
+
+      /* S3 managed diagram */
+      .prod { position: absolute; left: 50%; top: 220px; transform: translateX(-50%); padding: 22px 40px;
+        font-size: 40px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap;
+        box-shadow: 0 0 0 1px rgba(94,106,210,.6), 0 0 80px rgba(94,106,210,.35); }
+      .prod span { color: var(--teal); }
+      .boxes { position: absolute; left: 0; right: 0; top: 420px; display: flex; justify-content: center; gap: 34px; }
+      .box { width: 330px; padding: 26px 26px 30px; }
+      .box .t { font-family: "JetBrains Mono", monospace; font-size: 22px; letter-spacing: .14em; color: var(--accent-text); }
+      .box .n { font-size: 34px; font-weight: 800; margin-top: 10px; }
+      .box .d { font-size: 22px; color: var(--dim2); margin-top: 10px; line-height: 1.35; }
+      .arrow { align-self: center; font-size: 36px; color: var(--dim); }
+
+      /* S4 studio window */
+      .win { position: absolute; left: 96px; top: 150px; width: 1150px; height: 690px; overflow: hidden; }
+      .win .bar { height: 50px; display: flex; align-items: center; gap: 9px; padding: 0 18px;
+        border-bottom: 1px solid var(--line); background: #0d0d12; }
+      .dot { width: 12px; height: 12px; border-radius: 50%; } .dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+      .win .ttl { margin-left: 14px; font-size: 18px; color: var(--dim2); font-weight: 600; }
+      .feed { padding: 24px 30px; display: flex; flex-direction: column; gap: 14px; }
+      .row { display: flex; align-items: center; gap: 16px; font-size: 25px; padding: 14px 18px; border-radius: 10px;
+        background: #13131a; box-shadow: 0 0 0 1px var(--line); }
+      .row .ic { width: 38px; text-align: center; font-size: 26px; }
+      .row .nm { font-family: "JetBrains Mono", monospace; color: var(--teal); font-weight: 600; }
+      .row .ds { color: #cfcfd8; }
+      .row .ok { margin-left: auto; color: var(--green); font-family: "JetBrains Mono", monospace; font-size: 22px; }
+      .pill { margin-left: auto; font-family: "JetBrains Mono", monospace; font-size: 20px; padding: 5px 14px; border-radius: 6px;
+        background: #2a2a35; color: var(--dim2); letter-spacing: .06em; }
+      .phone { position: absolute; left: 1360px; top: 150px; width: 390px; height: 694px; border-radius: 34px;
+        background: #000; box-shadow: 0 0 0 10px #1b1b22, 0 0 90px rgba(94,106,210,.35); overflow: hidden; }
+      .phone img { width: 100%; height: 100%; object-fit: cover; }
+      .clip.vid { left: 1360px; top: 150px; width: 390px; height: 694px; border-radius: 34px; object-fit: cover; }
+      .vlabel { position: absolute; left: 1360px; top: 852px; width: 390px; text-align: center;
+        font-family: "JetBrains Mono", monospace; font-size: 20px; color: var(--teal); }
+
+      /* S5 harness ring */
+      .core { position: absolute; left: 50%; top: 430px; transform: translate(-50%, -50%); width: 460px;
+        padding: 30px; text-align: center; box-shadow: 0 0 0 1px rgba(94,106,210,.7), 0 0 80px rgba(94,106,210,.35); }
+      .core .n { font-size: 34px; font-weight: 800; }
+      .core .s { font-family: "JetBrains Mono", monospace; font-size: 20px; color: var(--dim2); margin-top: 8px; }
+      .fchip { display: inline-block; margin-top: 16px; font-family: "JetBrains Mono", monospace; font-size: 20px; color: #08080B;
+        background: var(--teal); padding: 6px 14px; border-radius: 6px; box-shadow: 0 0 24px rgba(38,255,224,.5); }
+      .mod { position: absolute; width: 420px; padding: 20px 24px; }
+      .mod .h { font-size: 28px; font-weight: 800; } .mod .h i { font-style: normal; margin-right: 10px; }
+      .mod .d { font-family: "JetBrains Mono", monospace; font-size: 19px; color: var(--dim2); margin-top: 8px; }
+      .mod.on { box-shadow: 0 0 0 1px rgba(38,255,224,.55), 0 0 40px rgba(38,255,224,.18); }
+
+      /* S6 background tasks */
+      .task { position: absolute; left: 110px; top: 250px; width: 800px; padding: 30px 34px; }
+      .task .h { font-family: "JetBrains Mono", monospace; font-size: 24px; color: var(--dim2); }
+      .task .n { font-size: 40px; font-weight: 800; margin-top: 10px; }
+      .task .pill { position: absolute; right: 34px; top: 30px; font-size: 24px; padding: 8px 18px; }
+      .prog { margin-top: 30px; height: 12px; border-radius: 6px; background: #22222c; overflow: hidden; }
+      .prog i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--accent), var(--teal));
+        transform-origin: left; transform: scaleX(0); }
+      .stream { position: absolute; left: 1000px; top: 220px; width: 810px; padding: 22px 26px; }
+      .stream .h { font-family: "JetBrains Mono", monospace; font-size: 20px; letter-spacing: .12em; color: var(--accent-text); margin-bottom: 14px; }
+      .ev { font-family: "JetBrains Mono", monospace; font-size: 22px; color: #cfcfd8; padding: 9px 0; border-bottom: 1px solid var(--line); }
+      .ev b { color: var(--teal); font-weight: 600; }
+
+      /* S7 team tree */
+      .node { position: absolute; padding: 14px 22px; font-size: 24px; font-weight: 700; text-align: center; white-space: nowrap; }
+      .node small { display: block; font-family: "JetBrains Mono", monospace; font-size: 17px; color: var(--dim2); font-weight: 500; margin-top: 4px; }
+      .node.lead { box-shadow: 0 0 0 1px rgba(94,106,210,.8), 0 0 50px rgba(94,106,210,.35); }
+      .wire { position: absolute; height: 2px; background: linear-gradient(90deg, var(--accent), var(--teal)); transform-origin: left center; }
+      .counter { position: absolute; right: 110px; top: 160px; text-align: right; }
+      .counter .k { font-family: "JetBrains Mono", monospace; font-size: 22px; letter-spacing: .14em; color: var(--dim2); }
+      .counter .v { font-size: 120px; font-weight: 900; letter-spacing: -0.05em; color: var(--teal);
+        text-shadow: 0 0 30px rgba(38,255,224,.4); line-height: 1; }
+      .counter .s { font-family: "JetBrains Mono", monospace; font-size: 22px; color: var(--fg); margin-top: 6px; }
+
+      /* S8 memory + dream */
+      .col { position: absolute; top: 170px; width: 820px; }
+      .col .h { font-family: "JetBrains Mono", monospace; font-size: 22px; letter-spacing: .12em; color: var(--accent-text); margin-bottom: 18px; }
+      .sess { padding: 20px 24px; margin-bottom: 16px; }
+      .sess .t { font-family: "JetBrains Mono", monospace; font-size: 19px; color: var(--dim2); }
+      .sess .m { font-size: 26px; margin-top: 8px; }
+      .note { font-family: "JetBrains Mono", monospace; font-size: 22px; padding: 14px 18px; margin-top: 12px; border-radius: 10px;
+        background: #12121a; box-shadow: 0 0 0 1px rgba(38,255,224,.35); color: #dffcf7; }
+      .files { display: flex; gap: 14px; flex-wrap: wrap; }
+      .file { font-family: "JetBrains Mono", monospace; font-size: 22px; padding: 12px 16px; border-radius: 8px; background: #14141c;
+        box-shadow: 0 0 0 1px var(--line); }
+      .file.new { box-shadow: 0 0 0 1px rgba(38,255,224,.6), 0 0 26px rgba(38,255,224,.18); color: #dffcf7; }
+      .dreamarrow { font-family: "JetBrains Mono", monospace; font-size: 24px; color: var(--teal); margin: 22px 0; }
+      .src { font-family: "JetBrains Mono", monospace; font-size: 17px; color: var(--dim); margin-top: 14px; }
+
+      /* S9 breather */
+      #s9line { position: absolute; left: 660px; top: 540px; width: 600px; height: 2px; background: var(--accent); transform-origin: center; }
+      #s9word { position: absolute; left: 0; right: 0; top: 480px; text-align: center; font-family: "JetBrains Mono", monospace;
+        font-size: 30px; letter-spacing: .4em; color: var(--dim2); }
+      #s9brief { position: absolute; left: 0; right: 0; top: 580px; text-align: center; font-family: "JetBrains Mono", monospace;
+        font-size: 22px; color: var(--dim); }
+
+      /* S10 ship */
+      .shipthumb { position: absolute; left: 230px; top: 200px; width: 340px; height: 605px; border-radius: 30px; overflow: hidden;
+        box-shadow: 0 0 0 8px #1b1b22, 0 0 80px rgba(38,255,224,.25); }
+      .shipthumb img { width: 100%; height: 100%; object-fit: cover; }
+      .shipped { position: absolute; left: 245px; top: 830px; font-family: "JetBrains Mono", monospace; font-size: 22px; color: #08080B;
+        background: var(--teal); padding: 8px 16px; border-radius: 6px; }
+      .wm { position: absolute; left: 720px; top: 300px; }
+      .wm .a { font-size: 44px; font-weight: 700; color: var(--dim2); letter-spacing: -0.02em; }
+      .wm .b { font-size: 116px; font-weight: 900; letter-spacing: -0.045em; line-height: 1.0; margin-top: 6px;
+        text-shadow: 0 0 60px rgba(94,106,210,.55); }
+      .wm .c { font-size: 38px; font-weight: 600; margin-top: 30px; color: var(--fg); }
+      .wm .c em { font-style: normal; color: var(--teal); }
+      .wm .d { font-family: "JetBrains Mono", monospace; font-size: 26px; color: var(--accent-text); margin-top: 34px; }
+      /* signature (0–3 s, bottom right) */
+      #sig .sigbox { position: absolute; right: 72px; top: 952px; text-align: right; padding-right: 18px;
+        border-right: 3px solid var(--teal); }
+      #sig .sn { font-size: 30px; font-weight: 700; letter-spacing: -0.01em; color: var(--fg); line-height: 1.1; }
+      #sig .st { font-family: "JetBrains Mono", monospace; font-size: 19px; color: var(--accent-text); margin-top: 6px; letter-spacing: .04em; }
+
+      /* ---------- intro-only ---------- */
+      .imodel { position: absolute; left: 50%; top: 400px; transform: translate(-50%, -50%); width: 300px; padding: 30px;
+        text-align: center; box-shadow: 0 0 0 1px rgba(94,106,210,.7), 0 0 80px rgba(94,106,210,.35); }
+      .imodel .n { font-size: 40px; font-weight: 800; letter-spacing: -0.02em; }
+      .imodel .s { font-family: "JetBrains Mono", monospace; font-size: 19px; color: var(--dim2); margin-top: 8px; }
+      .iprod { position: absolute; left: 50%; top: 330px; transform: translateX(-50%); padding: 34px 56px; text-align: center;
+        white-space: nowrap; box-shadow: 0 0 0 1px rgba(94,106,210,.7), 0 0 110px rgba(94,106,210,.45); }
+      .iprod .a { font-size: 34px; font-weight: 700; color: var(--dim2); letter-spacing: -0.02em; }
+      .iprod .b { font-size: 84px; font-weight: 900; letter-spacing: -0.045em; margin-top: 6px; }
+      .iprod .b span { color: var(--teal); text-shadow: 0 0 40px rgba(38,255,224,.35); }
+      .ichecks { position: absolute; left: 0; right: 0; top: 640px; display: flex; justify-content: center; gap: 22px; }
+      .ichk { font-family: "JetBrains Mono", monospace; font-size: 22px; color: #08080B; background: var(--teal);
+        padding: 8px 16px; border-radius: 8px; }
+      .isteps { position: absolute; left: 0; right: 0; top: 300px; display: flex; justify-content: center; gap: 34px; }
+      .isteps .box { width: 420px; }
+      .icore { position: absolute; left: 50%; top: 440px; transform: translate(-50%, -50%); width: 520px; padding: 30px;
+        text-align: center; box-shadow: 0 0 0 1px rgba(94,106,210,.7), 0 0 80px rgba(94,106,210,.35); }
+      .icore .n { font-size: 36px; font-weight: 800; } .icore .s { font-family: "JetBrains Mono", monospace; font-size: 20px; color: var(--dim2); margin-top: 8px; }
+      .watch { position: absolute; left: 0; right: 0; top: 270px; text-align: center; }
+      .play { width: 170px; height: 170px; border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center;
+        background: rgba(94,106,210,.18); box-shadow: 0 0 0 2px rgba(38,255,224,.7), 0 0 90px rgba(38,255,224,.3); }
+      .play i { display: block; width: 0; height: 0; margin-left: 12px; border-style: solid; border-width: 34px 0 34px 56px;
+        border-color: transparent transparent transparent var(--teal); }
+      .watch .t { font-size: 76px; font-weight: 900; letter-spacing: -0.04em; margin-top: 48px; }
+      .watch .t span { color: var(--teal); }
+      .watch .u { font-family: "JetBrains Mono", monospace; font-size: 24px; color: var(--accent-text); margin-top: 22px; letter-spacing: .1em; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="32" data-width="1920" data-height="1080">
+
+      <div id="bg" class="clip" data-start="0" data-duration="32" data-track-index="0">
+        <div class="grid"></div>
+        <div id="b1" class="blob" data-layout-allow-overflow></div><div id="b2" class="blob" data-layout-allow-overflow></div><div id="b3" class="blob" data-layout-allow-overflow></div>
+      </div>
+
+      <!-- signature (0–3) -->
+      <div id="sig" class="clip" data-start="0" data-duration="3" data-track-index="3">
+        <div id="sigbox" class="sigbox"><div class="sn">Ankur Srivastava</div><div class="st">Solution Architect @ByteDance</div></div>
+      </div>
+
+      <!-- A · PROBLEM (0–8) -->
+      <div id="i1" class="clip" data-start="0" data-duration="8" data-track-index="1">
+        <div class="kicker">00 · <b>THE PROBLEM</b></div>
+        <div id="i1model" class="card imodel"><div class="n">Model</div><div class="s">the LLM itself</div></div>
+        <div class="gchip gc" id="c1" style="left:330px; top:250px;"><i>✕</i>the loop</div>
+        <div class="gchip gc" id="c2" style="left:1330px; top:250px;"><i>✕</i>the sandbox</div>
+        <div class="gchip gc" id="c3" style="left:250px; top:520px;"><i>✕</i>storage</div>
+        <div class="gchip gc" id="c4" style="left:1400px; top:520px;"><i>✕</i>retries</div>
+        <div class="gchip gc" id="c5" style="left:850px; top:640px;"><i>✕</i>memory</div>
+        <div id="i1line" class="line">An AI agent means building <em>everything around the model.</em></div>
+      </div>
+
+      <!-- B · MANAGED (8–12) -->
+      <div id="i2" class="clip" data-start="8" data-duration="4" data-track-index="1">
+        <div class="kicker">00 · <b>MANAGED</b></div>
+        <div id="i2prod" class="card iprod"><div class="a">BytePlus ModelArk</div><div class="b">Managed <span>Agent</span></div></div>
+        <div class="ichecks">
+          <div class="ichk">✓ loop</div><div class="ichk">✓ sandbox</div><div class="ichk">✓ storage</div><div class="ichk">✓ retries</div><div class="ichk">✓ memory</div>
+        </div>
+        <div id="i2line" class="line">It runs all of that <em>for you.</em></div>
+      </div>
+
+      <!-- C · DEFINE → SESSION → HARNESS (12–16) -->
+      <div id="i3" class="clip" data-start="12" data-duration="4" data-track-index="1">
+        <div class="kicker">00 · <b>HOW IT RUNS</b></div>
+        <div class="isteps">
+          <div class="card box" id="st1"><div class="t">01 · YOU DEFINE</div><div class="n">An agent</div><div class="d">model · instructions · tools · skills</div></div>
+          <div class="arrow ar">→</div>
+          <div class="card box" id="st2"><div class="t">02 · YOU START</div><div class="n">A session</div><div class="d">one task · its own files</div></div>
+          <div class="arrow ar">→</div>
+          <div class="card box" id="st3"><div class="t">03 · IT EXECUTES</div><div class="n">The harness</div><div class="d">runs every step for you</div></div>
+        </div>
+        <div id="i3line" class="line">You define an agent, <em>start a session.</em></div>
+      </div>
+
+      <!-- D · HARNESS (16–27.5) -->
+      <div id="i4" class="clip" data-start="16" data-duration="11.5" data-track-index="1">
+        <div class="kicker">00 · <b>THE HARNESS</b></div>
+        <div id="i4core" class="card icore"><div class="n">Managed Agent harness</div><div class="s">executes your session end to end</div></div>
+        <div class="card mod" id="h1" style="left:110px; top:190px;"><div class="h"><i>🖥</i>Sandbox</div><div class="d">an isolated cloud computer</div></div>
+        <div class="card mod" id="h2" style="left:110px; top:380px;"><div class="h"><i>🔧</i>Ready-made tools</div><div class="d">bash · files · web · media</div></div>
+        <div class="card mod" id="h3" style="left:110px; top:570px;"><div class="h"><i>📡</i>Live events</div><div class="d">track every step as it happens</div></div>
+        <div class="card mod" id="h4" style="left:1390px; top:190px;"><div class="h"><i>🛠</i>Custom tools</div><div class="d">your own APIs, your rules</div></div>
+        <div class="card mod" id="h5" style="left:1390px; top:380px;"><div class="h"><i>🗜</i>Context compaction</div><div class="d">automatic, for long tasks</div></div>
+        <div class="card mod" id="h6" style="left:1390px; top:570px;"><div class="h"><i>✋</i>Human approvals</div><div class="d">defined in your workflow</div></div>
+        <div id="i4line" class="line">The harness runs it all <em>in a sandbox.</em></div>
+      </div>
+
+      <!-- E · WATCH (27.5–32) -->
+      <div id="i5" class="clip" data-start="27.5" data-duration="4.5" data-track-index="1">
+        <div class="watch" id="i5w">
+          <div class="play" id="i5play"><i></i></div>
+          <div class="t">See it <span>in action</span></div>
+          <div class="u">BYTEPLUS MODELARK · MANAGED AGENTS</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      gsap.registerPlugin(TextPlugin);
+      const tl = gsap.timeline({ paused: true });
+      const IN = { opacity: 0, y: 24, scale: 0.97 };
+      const TO = (d = 0.55) => ({ opacity: 1, y: 0, scale: 1, duration: d, ease: "power3.out" });
+      const line = (id, at) => tl.fromTo(id, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, at);
+      const glow = () => ({ boxShadow: "0 0 0 1px rgba(38,255,224,.55), 0 0 40px rgba(38,255,224,.18)", duration: 0.35, ease: "expo.out" });
+
+      tl.to("#b1", { x: 300, y: 120, duration: 16, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+      tl.to("#b2", { x: -240, y: -100, duration: 16, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+      tl.to("#b3", { x: -200, y: 100, scale: 1.15, duration: 16, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+
+      /* signature (0–3) */
+      tl.fromTo("#sigbox", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.3);
+      tl.to("#sigbox", { opacity: 0, duration: 0.4, ease: "power2.in" }, 2.55);
+
+      /* A · PROBLEM (0–8): chips land as the narrator names them */
+      line("#i1line", 0.5);
+      tl.fromTo("#i1model", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.5)" }, 1.4);
+      [3.4, 4.0, 4.7, 5.3, 6.1].forEach((t, i) =>
+        tl.fromTo("#c" + (i + 1), { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, t));
+      tl.to("#i1model", { y: -6, duration: 2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 3.5);
+      tl.to(["#c1", "#c2", "#c3", "#c4", "#c5"], { left: 860, top: 380, opacity: 0, scale: 0.6, duration: 0.5, ease: "power3.in", stagger: 0.04 }, 7.3);
+      tl.to(["#i1model", "#i1line"], { opacity: 0, duration: 0.35, ease: "power2.in" }, 7.6);
+
+      /* B · MANAGED (8–12) */
+      tl.fromTo("#i2prod", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.4)" }, 8.1);
+      tl.fromTo("#i2 .ichk", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", stagger: 0.18 }, 9.4);
+      line("#i2line", 10.0);
+      tl.to("#i2prod", { scale: 1.03, duration: 1.6, ease: "sine.inOut" }, 10.1);
+      tl.to("#i2 > *", { opacity: 0, duration: 0.3, ease: "power2.in" }, 11.7);
+
+      /* C · STEPS (12–16) */
+      tl.fromTo("#st1", IN, TO(0.5), 12.2);
+      tl.fromTo("#st2", IN, TO(0.5), 13.4);
+      tl.fromTo("#st3", IN, TO(0.5), 14.8);
+      tl.fromTo("#i3 .ar", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out", stagger: 1.3 }, 13.1);
+      tl.fromTo("#st1", { boxShadow: "0 0 0 1px rgba(255,255,255,.06)" }, glow(), 12.5);
+      tl.fromTo("#st2", { boxShadow: "0 0 0 1px rgba(255,255,255,.06)" }, glow(), 13.7);
+      tl.fromTo("#st3", { boxShadow: "0 0 0 1px rgba(255,255,255,.06)" }, glow(), 15.1);
+      line("#i3line", 12.4);
+      tl.to("#i3 > *", { opacity: 0, duration: 0.3, ease: "power2.in" }, 15.7);
+
+      /* D · HARNESS (16–27.5): modules light up in the order they are spoken */
+      tl.fromTo("#i4core", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.5)" }, 16.1);
+      [17.4, 18.8, 20.4, 21.9, 23.4, 25.2].forEach((t, i) => {
+        const m = "#h" + (i + 1);
+        tl.fromTo(m, { opacity: 0, x: i < 3 ? -40 : 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, t);
+        tl.fromTo(m, { boxShadow: "0 0 0 1px rgba(255,255,255,.06)" }, glow(), t + 0.3);
+        tl.to(m, { boxShadow: "0 0 0 1px rgba(255,255,255,.08), 0 1px 3px rgba(0,0,0,.4)", duration: 0.6, ease: "power2.out" }, t + 1.3);
+      });
+      line("#i4line", 16.8);
+      tl.to("#i4core", { y: -8, duration: 2.5, ease: "sine.inOut", yoyo: true, repeat: 3 }, 17);
+      tl.to("#i4 .mod", { boxShadow: "0 0 0 1px rgba(38,255,224,.45), 0 0 30px rgba(38,255,224,.14)", duration: 0.4, ease: "expo.out" }, 26.4);
+      tl.to("#i4 > *", { opacity: 0, duration: 0.35, ease: "power2.in" }, 27.1);
+
+      /* E · WATCH (27.5–32) then fade to the background so the main video's first scene follows seamlessly */
+      tl.fromTo("#i5play", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.8)" }, 27.7);
+      tl.fromTo("#i5w .t", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 28.1);
+      tl.fromTo("#i5w .u", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 28.6);
+      tl.to("#i5play", { scale: 1.08, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 3 }, 29.2);
+      tl.to("#i5w", { opacity: 0, scale: 0.98, duration: 0.5, ease: "power2.inOut" }, 31.4);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
