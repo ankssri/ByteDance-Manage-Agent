@@ -7,8 +7,7 @@ the platform. You start a task in the browser and watch the agent work live.
 
 https://github.com/user-attachments/assets/f183e2c5-80d2-4ac6-acb9-ff326aa6af23
 
-**[▶ docs/managed-agents-explainer.mp4](docs/managed-agents-explainer.mp4)** 
-https://github.com/ankssri/ByteDance-Manage-Agent/blob/main/docs/managed-agents-explainer.mp4
+Full-quality download: [docs/managed-agents-explainer.mp4](docs/managed-agents-explainer.mp4) (26 MB)
 
 
 ## What is a Managed Agent? (the 1-minute version)
