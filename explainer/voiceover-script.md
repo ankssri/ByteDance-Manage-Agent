@@ -7,7 +7,7 @@ The intro's visuals are timed to the narration below, so each phrase lands on th
 
 | Starts at | What is on screen | Say |
 |---|---|---|
-| 0:00 | Your signature (0–3 s); the caption "An AI agent means building everything around the model" | An AI agent means building everything around the model: |
+| 0:00 | Your signature (0–3 s) and a "Model" card (no caption: your voice carries this line) | An AI agent means building everything around the model: |
 | 0:03 | A "Model" card, then red ✕ chips drop in one by one as you name them (about 0:03, 0:04, 0:05, 0:05, 0:06) | the loop, the sandbox, storage, retries, and memory. |
 | 0:08 | "BytePlus ModelArk Managed Agent" card; ✓ chips for all five (about 0:09) | BytePlus ModelArk Managed Agent runs all of that for you. |
 | 0:12 | Step cards: 01 Agent (0:12) → 02 Session (0:13) | You define an agent, start a session, |

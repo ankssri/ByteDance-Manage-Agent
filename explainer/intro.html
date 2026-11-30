@@ -220,7 +220,6 @@
         <div class="gchip gc" id="c3" style="left:250px; top:520px;"><i>✕</i>storage</div>
         <div class="gchip gc" id="c4" style="left:1400px; top:520px;"><i>✕</i>retries</div>
         <div class="gchip gc" id="c5" style="left:850px; top:640px;"><i>✕</i>memory</div>
-        <div id="i1line" class="line">An AI agent means building <em>everything around the model.</em></div>
       </div>
 
       <!-- B · MANAGED (8–12) -->
@@ -287,13 +286,12 @@
       tl.to("#sigbox", { opacity: 0, duration: 0.4, ease: "power2.in" }, 2.55);
 
       /* A · PROBLEM (0–8): chips land as the narrator names them */
-      line("#i1line", 0.5);
       tl.fromTo("#i1model", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.5)" }, 1.4);
       [3.4, 4.0, 4.7, 5.3, 6.1].forEach((t, i) =>
         tl.fromTo("#c" + (i + 1), { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, t));
       tl.to("#i1model", { y: -6, duration: 2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 3.5);
       tl.to(["#c1", "#c2", "#c3", "#c4", "#c5"], { left: 860, top: 380, opacity: 0, scale: 0.6, duration: 0.5, ease: "power3.in", stagger: 0.04 }, 7.3);
-      tl.to(["#i1model", "#i1line"], { opacity: 0, duration: 0.35, ease: "power2.in" }, 7.6);
+      tl.to("#i1model", { opacity: 0, duration: 0.35, ease: "power2.in" }, 7.6);
 
       /* B · MANAGED (8–12) */
       tl.fromTo("#i2prod", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.4)" }, 8.1);
