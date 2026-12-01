@@ -84,7 +84,9 @@ for i, (a, b) in enumerate(CHUNKS):
     # wrap the master timeline: chunk time t -> composition time a + t
     html = html.replace('window.__timelines["main"] = tl;',
                         f'const outer = gsap.timeline({{ paused: true }});\n'
-                        f'      outer.add(tl.tweenFromTo({a}, {b}, {{ duration: {b - a}, ease: "none" }}), 0);\n'
+                        f'      tl.seek({a}, false);\n'
+                        f'      outer.add(tl.tweenFromTo({a}, {b}, {{ duration: {b - a}, ease: "none", immediateRender: true }}), 0);\n'
+                        f'      outer.seek(0, false);\n'
                         f'      window.__timelines["main"] = outer;')
     (d / "index.html").write_text(html)
     for attempt in range(1, 5):
